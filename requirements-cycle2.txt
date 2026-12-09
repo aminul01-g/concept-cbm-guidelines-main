@@ -1,0 +1,9 @@
+# Cycle-2 environment (matches frozen Session 30-36 verified versions exactly).
+# Create: uv venv /tmp/opencode/venv-c2 --python 3.12
+#         uv pip install --python /tmp/opencode/venv-c2/bin/python -r requirements-cycle2.txt
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.2.0

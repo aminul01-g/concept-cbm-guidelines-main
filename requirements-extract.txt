@@ -1,0 +1,10 @@
+# CLIP feature extraction ONLY (Session 36: experiments/clip_encoder_evaluation/extract_clip_features.py).
+# NOT needed for Cycle-2 analysis reproduction: the extracted features are committed at
+# experiments/clip_encoder_evaluation/clip_pool534.npz and clip_ph2_200.npz (frozen).
+# Versions recorded in experiments/clip_encoder_evaluation/results.json ("session" field):
+# open_clip 4.2.2, torch 2.15.0+cpu. Pillow version was not recorded in Session 36 artifacts.
+# Install the CPU torch wheel first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+open-clip-torch==4.2.2
+Pillow
+# plus the pinned analysis stack in requirements-cycle2.txt (numpy/pandas used by the extraction script)

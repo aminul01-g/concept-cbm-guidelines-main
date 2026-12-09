@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or the Cycle-2 measurement study, please cite the manuscript."
+title: "Cross-fitted concept bottlenecks on Derm7pt: equivalence testing, folding sensitivity, and the filtered-pool effect"
+authors:
+  - family-names: "Bhuiyan Amin"
+    given-names: "Md Aminul Islam"
+  - family-names: "Khan"
+    given-names: "AL Imran"
+  - family-names: "Sharif"
+    given-names: "Parvez Hasan"
+date-released: "2026-12-09"
+url: "https://github.com/aminul01-g/concept-cbm-guidelines"
+abstract: >-
+  Preregistered measurement study of concept bottleneck models on Derm7pt:
+  cross-fitted vs legacy label-head training, DeLong/TOST equivalence testing
+  at preregistered margins, filtered (534) vs unfiltered (609) pool sensitivity,
+  prefix-grouping dissection (leave-one-prefix-out + permutation null),
+  per-concept value decomposition, and calibration audit. Local slim-tree
+  edition plus Overleaf thesis report; journal manuscript in journal-manuscript/.
+license: MIT
+keywords:
+  - concept bottleneck models
+  - Derm7pt
+  - equivalence testing
+  - cross-fitting
+  - grouped cross-validation
+  - calibration

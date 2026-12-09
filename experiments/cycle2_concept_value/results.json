@@ -1,0 +1,324 @@
+{
+ "experiment": "cycle2 E5 concept value decomposition (grouped, cross-fitted)",
+ "preregistration": "research_audit/CYCLE2_PREREGISTRATION.md (E5)",
+ "concepts": [
+  "pigment_network",
+  "streaks",
+  "pigmentation",
+  "regression_structures",
+  "dots_and_globules",
+  "blue_whitish_veil",
+  "vascular_structures"
+ ],
+ "cbm3_indices": [
+  0,
+  4,
+  5
+ ],
+ "config": {
+  "n_pca": 128,
+  "C_concept": 0.01,
+  "C_label": 1.0,
+  "C_BB": 0.01,
+  "n_repeats": 10,
+  "n_splits": 5
+ },
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1"
+ },
+ "contrasts_repeat_level": {
+  "r50 BB minus CBM7-S": {
+   "mean_diff": -0.009643510851564573,
+   "sd": 0.009394256366450733,
+   "ci95_low": -0.01636375701976399,
+   "ci95_high": -0.002923264683365158,
+   "wilcoxon_p": 0.013671875,
+   "n_repeats": 10
+  },
+  "r50 CBM3-S minus CBM7-S": {
+   "mean_diff": -0.015237514163688659,
+   "sd": 0.002980310748533934,
+   "ci95_low": -0.01736950003959101,
+   "ci95_high": -0.013105528287786309,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_pigment_network minus CBM7-S": {
+   "mean_diff": 0.0022940817571689975,
+   "sd": 0.00412734823579336,
+   "ci95_low": -0.0006584453066516213,
+   "ci95_high": 0.005246608820989616,
+   "wilcoxon_p": 0.130859375,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_streaks minus CBM7-S": {
+   "mean_diff": -0.004138411923646801,
+   "sd": 0.0037117803246206524,
+   "ci95_low": -0.00679365961231022,
+   "ci95_high": -0.0014831642349833816,
+   "wilcoxon_p": 0.013671875,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_pigmentation minus CBM7-S": {
+   "mean_diff": -0.0054283971062495055,
+   "sd": 0.002714795547331399,
+   "ci95_low": -0.007370444849331432,
+   "ci95_high": -0.003486349363167579,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_regression_structures minus CBM7-S": {
+   "mean_diff": -0.004244748540050536,
+   "sd": 0.0024941193249529378,
+   "ci95_low": -0.0060289340234705125,
+   "ci95_high": -0.0024605630566305594,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_dots_and_globules minus CBM7-S": {
+   "mean_diff": -0.006404602109300106,
+   "sd": 0.005330420754082748,
+   "ci95_low": -0.010217755407462559,
+   "ci95_high": -0.002591448811137654,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_blue_whitish_veil minus CBM7-S": {
+   "mean_diff": -0.011597664080885561,
+   "sd": 0.004217824153933635,
+   "ci95_low": -0.014614913717571863,
+   "ci95_high": -0.008580414444199259,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 LOCO_drop_vascular_structures minus CBM7-S": {
+   "mean_diff": 0.0026671315261919014,
+   "sd": 0.0014397518269280056,
+   "ci95_low": 0.0016371951139150713,
+   "ci95_high": 0.0036970679384687316,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_pigment_network minus CBM7-S": {
+   "mean_diff": -0.15616142247014733,
+   "sd": 0.014887699648518077,
+   "ci95_low": -0.16681144122773178,
+   "ci95_high": -0.14551140371256288,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_streaks minus CBM7-S": {
+   "mean_diff": -0.057597838403207535,
+   "sd": 0.006606473328652172,
+   "ci95_low": -0.06232382472296987,
+   "ci95_high": -0.0528718520834452,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_pigmentation minus CBM7-S": {
+   "mean_diff": -0.07480519480519482,
+   "sd": 0.015024120789911043,
+   "ci95_low": -0.08555280336839512,
+   "ci95_high": -0.06405758624199452,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_regression_structures minus CBM7-S": {
+   "mean_diff": -0.13391266451669134,
+   "sd": 0.013040004805114346,
+   "ci95_low": -0.14324092200792055,
+   "ci95_high": -0.12458440702546214,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_dots_and_globules minus CBM7-S": {
+   "mean_diff": -0.031161858275952213,
+   "sd": 0.007955115331352307,
+   "ci95_low": -0.0368526049660282,
+   "ci95_high": -0.025471111585876227,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_blue_whitish_veil minus CBM7-S": {
+   "mean_diff": -0.07170574392050903,
+   "sd": 0.011896621722418524,
+   "ci95_low": -0.08021607442736174,
+   "ci95_high": -0.06319541341365632,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 SINGLE_vascular_structures minus CBM7-S": {
+   "mean_diff": -0.1961928004881025,
+   "sd": 0.01600135054299438,
+   "ci95_low": -0.20763947710389097,
+   "ci95_high": -0.18474612387231404,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 CBM7-S minus BB": {
+   "mean_diff": 0.009643510851564573,
+   "sd": 0.009394256366450733,
+   "ci95_low": 0.002923264683365158,
+   "ci95_high": 0.01636375701976399,
+   "wilcoxon_p": 0.013671875,
+   "n_repeats": 10
+  },
+  "r50 CBM3-S minus BB": {
+   "mean_diff": -0.005594003312124085,
+   "sd": 0.00878896294529247,
+   "ci95_low": -0.011881248651359326,
+   "ci95_high": 0.0006932420271111555,
+   "wilcoxon_p": 0.083984375,
+   "n_repeats": 10
+  },
+  "clip BB minus CBM7-S": {
+   "mean_diff": 0.0015113745315087023,
+   "sd": 0.006301622944319463,
+   "ci95_low": -0.0029965349605334183,
+   "ci95_high": 0.0060192840235508225,
+   "wilcoxon_p": 0.845703125,
+   "n_repeats": 10
+  },
+  "clip CBM3-S minus CBM7-S": {
+   "mean_diff": -0.0027612655800575816,
+   "sd": 0.0057184169752319694,
+   "ci95_low": -0.006851974654509651,
+   "ci95_high": 0.0013294434943944876,
+   "wilcoxon_p": 0.10546875,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_pigment_network minus CBM7-S": {
+   "mean_diff": -0.005559138847729439,
+   "sd": 0.0011831237142570768,
+   "ci95_low": -0.006405494567340902,
+   "ci95_high": -0.004712783128117975,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_streaks minus CBM7-S": {
+   "mean_diff": -0.002559051686568503,
+   "sd": 0.0015084852754750392,
+   "ci95_low": -0.003638157045934633,
+   "ci95_high": -0.0014799463272023733,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_pigmentation minus CBM7-S": {
+   "mean_diff": -0.0042360324239519185,
+   "sd": 0.003350195060906838,
+   "ci95_low": -0.006632617597120437,
+   "ci95_high": -0.0018394472507834003,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_regression_structures minus CBM7-S": {
+   "mean_diff": 0.0015706441209797028,
+   "sd": 0.0013641877296639037,
+   "ci95_low": 0.0005947630075241871,
+   "ci95_high": 0.0025465252344352186,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_dots_and_globules minus CBM7-S": {
+   "mean_diff": -0.007185566111740626,
+   "sd": 0.005792410136420253,
+   "ci95_low": -0.011329206705043334,
+   "ci95_high": -0.0030419255184379185,
+   "wilcoxon_p": 0.005859375,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_blue_whitish_veil minus CBM7-S": {
+   "mean_diff": -0.0030645864202911155,
+   "sd": 0.0023504556711315223,
+   "ci95_low": -0.0047460011168129635,
+   "ci95_high": -0.0013831717237692675,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "clip LOCO_drop_vascular_structures minus CBM7-S": {
+   "mean_diff": 0.0007757343327812527,
+   "sd": 0.001386157838154521,
+   "ci95_low": -0.00021586324950795082,
+   "ci95_high": 0.001767331915070456,
+   "wilcoxon_p": 0.16796875,
+   "n_repeats": 10
+  },
+  "clip SINGLE_pigment_network minus CBM7-S": {
+   "mean_diff": -0.09203172666259915,
+   "sd": 0.013600803872573354,
+   "ci95_low": -0.10176115563959706,
+   "ci95_high": -0.08230229768560124,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_streaks minus CBM7-S": {
+   "mean_diff": -0.06893750544757259,
+   "sd": 0.014546494648168484,
+   "ci95_low": -0.07934344085180522,
+   "ci95_high": -0.05853157004333995,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_pigmentation minus CBM7-S": {
+   "mean_diff": -0.06943258084197684,
+   "sd": 0.010399092394941958,
+   "ci95_low": -0.07687164340252559,
+   "ci95_high": -0.061993518281428094,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_regression_structures minus CBM7-S": {
+   "mean_diff": -0.18766669572038705,
+   "sd": 0.00772666526828051,
+   "ci95_low": -0.1931940190801752,
+   "ci95_high": -0.1821393723605989,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_dots_and_globules minus CBM7-S": {
+   "mean_diff": -0.013166564978645556,
+   "sd": 0.008012011237988736,
+   "ci95_low": -0.018898012548455374,
+   "ci95_high": -0.0074351174088357385,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_blue_whitish_veil minus CBM7-S": {
+   "mean_diff": -0.08721171446003666,
+   "sd": 0.007176263980924959,
+   "ci95_low": -0.09234530445785986,
+   "ci95_high": -0.08207812446221345,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip SINGLE_vascular_structures minus CBM7-S": {
+   "mean_diff": -0.20916063801969847,
+   "sd": 0.015279853420019258,
+   "ci95_low": -0.22009118668592872,
+   "ci95_high": -0.19823008935346823,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip CBM7-S minus BB": {
+   "mean_diff": -0.0015113745315087023,
+   "sd": 0.006301622944319463,
+   "ci95_low": -0.0060192840235508225,
+   "ci95_high": 0.0029965349605334183,
+   "wilcoxon_p": 0.845703125,
+   "n_repeats": 10
+  },
+  "clip CBM3-S minus BB": {
+   "mean_diff": -0.004272640111566283,
+   "sd": 0.005950437129001948,
+   "ci95_low": -0.008529326405342081,
+   "ci95_high": -1.5953817790485478e-05,
+   "wilcoxon_p": 0.01953125,
+   "n_repeats": 10
+  }
+ },
+ "runtime_seconds_total": 53.4
+}

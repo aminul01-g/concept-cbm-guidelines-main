@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\title{Supplementary Material\\
+\large Cross-fitted concept bottlenecks on Derm7pt: equivalence testing, folding
+sensitivity, and the filtered-pool effect}
+\author{Md Aminul Islam Bhuiyan Amin, AL Imran Khan, Parvez Hasan Sharif\\
+Department of Computer Science and Engineering, Bangladesh University of
+Business and Technology (BUBT), Dhaka, Bangladesh}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+This supplementary material expands the main manuscript with complete numerical
+tables generated directly from the committed Cycle-2 result artifacts
+(\texttt{experiments/cycle2\_*/results*.json}). The generating script is
+\texttt{submission/build\_supplementary.py}; no value below was transcribed by hand.
+Prior-session (legacy-protocol) results are included only as labelled context in
+Table~S5 and support no confirmatory claim.
+
+\section*{S1. Equivalence testing in full (E2, pooled OOF)}
+Primary contrast: cross-fitted soft CBM3 (3-level) minus black box. Equivalence at
+margin $m$ requires the 90\% DeLong confidence interval to lie inside $\pm m$
+(TOST, $\alpha=0.05$). DermLIP is a licence-restricted sensitivity encoder.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Contrast & Diff. & 90\% DeLong CI & Smallest established margin\\
+\midrule
+ResNet-50 grouped, soft & -0.003 & [-0.027, 0.021] & 0.030 \\
+CLIP grouped, soft & -0.004 & [-0.024, 0.016] & 0.030 \\
+DermLIP grouped, soft (sens.) & 0.006 & [-0.008, 0.021] & 0.030 \\
+ResNet-50 grouped, hard & -0.024 & [-0.053, 0.004] & -- \\
+CLIP grouped, hard & -0.039 & [-0.066, -0.013] & -- \\
+ResNet-50 random, soft & -0.005 & [-0.028, 0.018] & 0.030 \\
+CLIP random, soft & -0.011 & [-0.028, 0.007] & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{S2. Single-model (per-repeat) mediation gaps, grouped folds (E1)}
+Paired differences over 10 repeats (cross-fitted minus black box) with 95\% t-CIs.
+These intervals measure split-seed variability on a fixed case set, not population
+sampling error.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Contrast & Mean diff. & 95\% CI & Wilcoxon $p$\\
+\midrule
+r50, CBM3-S-3lvl minus BB & -0.006 & [-0.012, 0.001] & 0.0840 \\
+clip, CBM3-S-3lvl minus BB & -0.004 & [-0.009, -0.000] & 0.0195 \\
+dermlip, CBM3-S-3lvl minus BB & 0.005 & [0.002, 0.008] & 0.0039 \\
+r50, CBM3-L-3lvl minus BB & -0.054 & [-0.066, -0.043] & 0.0020 \\
+clip, CBM3-L-3lvl minus BB & -0.072 & [-0.088, -0.055] & 0.0020 \\
+dermlip, CBM3-L-3lvl minus BB & -0.041 & [-0.049, -0.033] & 0.0020 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{S3. Unfiltered-pool sensitivity (E3, ResNet-50)}
+Pool reconstruction gates: $n=609$ cases, of which the 534 filtered-pool cases were
+located in identical relative order and 75 recovered cases are all non-melanoma.
+Pooled-OOF gaps (grouped) on the unfiltered pool, and the parameter-free
+seven-point rule AUROC on both pools.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Filtered (534) & Unfiltered (609)\\
+\midrule
+Soft CBM3 minus BB, pooled grouped & -- & -0.020 \\
+Hard CBM3 minus BB, pooled grouped & -- & -0.024 \\
+Seven-point rule AUROC & 0.953 & 0.926 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Per-repeat AUROCs for every condition on both pools are in
+\texttt{experiments/cycle2\_unfiltered\_pool/condition\_metrics.csv} and
+\texttt{experiments/cycle2\_crossfitted\_label\_head/condition\_metrics.csv}.
+
+\section*{S4. Calibration in full (E6, grouped pooled OOF)}
+Slope 1.0 is ideal; ECE is over 10 equal-count bins; slope CI is a case bootstrap.
+
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+Encoder & Condition & Slope [95\% CI] & ECE & Brier\\
+\midrule
+ResNet-50 black box & & 0.62 [0.49, 0.78] & 0.065 & 0.164 \\
+ResNet-50 soft (legacy) & & 0.68 [0.54, 0.82] & 0.067 & 0.166 \\
+ResNet-50 soft (cross-fitted) & & 1.23 [0.97, 1.49] & 0.054 & 0.161 \\
+ResNet-50 hard (cross-fitted) & & 1.30 [1.03, 1.60] & 0.060 & 0.167 \\
+CLIP black box & & 1.01 [0.82, 1.24] & 0.028 & 0.140 \\
+CLIP soft (cross-fitted) & & 1.18 [0.98, 1.40] & 0.042 & 0.143 \\
+CLIP hard (cross-fitted) & & 1.34 [1.09, 1.61] & 0.057 & 0.153 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{S5. Per-concept value (E5): leave-one-concept-out}
+Change in AUROC when each concept is dropped from the 7-concept soft bottleneck
+(per-repeat paired difference vs.\ CBM7-S, grouped, cross-fitted). Negative is a
+cost of dropping the concept.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Dropped concept & ResNet-50 & CLIP\\
+\midrule
+pigment network & 0.002 & -0.006 \\
+streaks & -0.004 & -0.003 \\
+pigmentation & -0.005 & -0.004 \\
+regression structures & -0.004 & 0.002 \\
+dots and globules & -0.006 & -0.007 \\
+blue whitish veil & -0.012 & -0.003 \\
+vascular structures & 0.003 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{S6. Prior-session context (legacy protocol, non-confirmatory)}
+The following are the frozen Sessions 30--36 headline results under the legacy
+in-sample label-head protocol. They are context only; all confirmatory claims in
+the main manuscript use the cross-fitted Cycle-2 protocol. Full artifacts:
+\texttt{experiments/prefix\_grouped\_cv\_encoding/results\_v2.json} (Session 30),
+\texttt{experiments/cross\_dataset\_transfer/results.json} (Session 31),
+\texttt{experiments/calibration\_audit/results.json} (Session 32),
+\texttt{experiments/agent\_bank\_identifiability/results.json} (Session 33),
+\texttt{experiments/prefix\_debiased\_cbm/} (Session 34),
+\texttt{experiments/concept\_label\_noise\_sensitivity/results.json} (Session 35),
+\texttt{experiments/clip\_encoder\_evaluation/results.json} (Session 36).
+
+\begin{itemize}
+\item Session 30: random folding inflates black-box AUROC by $+0.026$ (ResNet-50)
+and $+0.013$ (DermLIP) versus prefix-grouped folds; binary collapse costs
+$\approx 0$ AUROC at the oracle.
+\item Session 31: soft-CBM minus black-box transfer is $+0.064$ $[0.029, 0.101]$
+PH$^{2}\rightarrow$Derm7pt but $+0.001$ (inconclusive, 40 PH$^{2}$ melanomas)
+Derm7pt$\rightarrow$PH$^{2}$; the true-concept rule transfers best.
+\item Session 33: a guideline prompt changed concept-bank choice in 9/9 valid
+pairs (one 3B model, mode-collapsed draws) with downstream AUROC difference
+$-0.016$ $[-0.066, +0.035]$: no detectable downstream gain.
+\item Session 34: prefix-debiased concept heads cost $-0.008$ grouped AUROC
+(a negative remedy result).
+\item Session 35: 20\% synthetic concept-label noise costs $-0.045$ AUROC
+(train-side) / $-0.121$ (oracle test-side); single split, uniform synthetic noise.
+\end{itemize}
+
+\section*{S7. Reproducibility summary}
+Environment (Cycle 2): Python 3.12.13, numpy 2.5.5, pandas 3.1.2,
+scikit-learn 1.9.1, scipy 1.18.1, matplotlib 3.11.2, pytest 9.2.0
+(\texttt{requirements-cycle2.txt}). Analysis reproduction (regenerating every
+table above from committed OOF predictions and result artifacts) requires only
+these packages and the tracked manifests. Full re-execution of the Cycle-2
+experiments additionally requires the gitignored Derm7pt/PH$^{2}$ releases and
+feature caches described in the repository \texttt{README.md}; DermLIP arms
+additionally require research-use-only features that are not redistributed.
+CYCLE2\_PREREGISTRATION.md was filed before execution; frozen prior artifacts
+were SHA-256 manifested (\texttt{research\_audit/cycle2\_frozen\_manifest.sha256})
+and never overwritten.
+
+\end{document}
+

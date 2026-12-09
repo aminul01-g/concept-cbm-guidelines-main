@@ -1,0 +1,93 @@
+\chapter{Materials and Methods}
+\section{Research Design}
+The project is an empirical, retrospective evaluation of binary lesion classification using frozen image embeddings and annotated dermoscopic concepts. The locally auditable edition contains the Session-30 to Session-36 experiments. A preregistered Cycle-2 follow-up (E1--E6, protocol filed before execution in \texttt{research\_audit/CYCLE2\_PREREGISTRATION.md}) was executed as part of completing this report: it corrected label-head training by cross-fitting, tested equivalence against preregistered margins, repeated contrasts on the reconstructed unfiltered pool, dissected folding, decomposed concept value, and re-audited calibration. Frozen Session-30--36 artifacts were hash-manifested before Cycle 2 and verified byte-identical afterwards (sole exception: the living literature matrix, appended by design). The model family is not an end-to-end CBM: feature encoders are frozen, and downstream models are logistic-regression heads.
+
+\section{System Architecture}
+Figure~\ref{fig:architecture} summarizes the implemented pipeline. Dermoscopic images are represented by cached frozen embeddings. A training-fold standardizer and PCA transform produce 128-dimensional features. A black-box comparator predicts the lesion label directly. A CBM branch predicts selected concept variables and passes either probability vectors (soft bottleneck) or argmax one-hot vectors (hard bottleneck) to a logistic label head. Oracle/reference conditions use true concept annotations and are not deployable image models. Performance is evaluated by repeated cross-validation and, separately, cross-dataset transfer.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{fig_architecture.png}
+\caption{Implemented frozen-feature evaluation pipeline.}\label{fig:architecture}
+\end{figure}
+
+\section{Dataset Description}
+\subsection{Derm7pt}
+The Derm7pt release contains 1,011 lesion cases with clinical and dermoscopic imagery, metadata, seven-point checklist criteria, and diagnosis labels. The official split manifest contains 413 training, 203 validation, and 395 test cases. The local primary pool was derived from official train and validation data: seven non-dermoscopic cases were excluded, leaving 609; a subsequent asymmetric inconsistency filter removed 75 cases, all of which were non-melanoma. The resulting analysis pool contains 534 cases (149 melanoma; prevalence 27.9\%). Its project-defined split is 374 training, 80 validation, and 80 primary-test cases. The 80-case primary test contains 23 melanoma cases.
+
+The asymmetric filter is a material selection-bias risk. It removes benign cases with inconsistent raw concept profiles while retaining melanoma cases with inconsistent profiles. Therefore, the 534-case pool is not a representative random sample of the source dataset, and AUROC estimates from it must not be generalized to the unfiltered clinical population. Figure~\ref{fig:dataflow} shows the flow.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{fig_data_flow.png}
+\caption{Data curation flow documented in the audited notebook.}\label{fig:dataflow}
+\end{figure}
+
+\subsection{PH\textsuperscript{2}}
+The PH\textsuperscript{2} cohort contains 200 images: 80 common nevi, 80 atypical nevi, and 40 melanomas. Cross-dataset evaluation uses binary diagnosis and five shared concepts. The project records that PH\textsuperscript{2} feature order is assumed to match the text metadata order; an internal consistency gate passed, but this is indirect evidence rather than a direct case-ID join. The 40 melanoma cases limit the precision of external-cohort contrasts.
+
+\subsection{Concept Variables}
+The seven Derm7pt checklist criteria are pigment network, streaks, pigmentation, regression structures, dots and globules, blue-whitish veil, and vascular structures. The primary three-concept CBM uses pigment network, dots and globules, and blue-whitish veil. Cross-dataset transfer uses five shared concepts: pigment network, dots and globules, streaks, regression structures, and blue-whitish veil. Concept values are represented in three levels for the main CBM evaluation and collapsed to binary values for selected analyses.
+
+\section{Feature Representations}
+The primary reproducible visual representation is a frozen ResNet-50 embedding with 2,048 dimensions for each of the 534 pool cases. A CLIP ViT-B/16 representation with 512 dimensions is also evaluated. DermLIP features are present as a sensitivity encoder but are marked research-use-only in the feature artifact; their row alignment is assumed because the stored feature file does not contain labels or concepts. Accordingly, ResNet-50 is treated as the primary encoder, CLIP as a supplementary encoder whose licence assertion should be verified independently, and DermLIP as a restricted sensitivity analysis.
+
+\section{Preprocessing}
+Within each training fold, continuous features are standardized using training-fold statistics and transformed by PCA to 128 dimensions. The same fitted transformations are applied to the corresponding held-out fold. Concept and label models are logistic regression classifiers. The archived Session-30 script uses a regularization parameter \(C=0.01\) for the black-box and concept heads and \(C=1.0\) for the label head.
+
+\textbf{Label-head training convention (Cycle 2, E1).} The legacy Session-30--36 protocol fits the label head on concept-head predictions for the same training cases the concept heads were fitted on (in-sample probabilities). Cycle 2's primary protocol instead \emph{cross-fits}: within each outer training fold, a 5-fold inner split (stratified, or prefix-grouped within training when the outer scheme is grouped; seed $910000{+}100r{+}f$) produces out-of-fold concept predictions for every training case; the label head is fitted on that out-of-fold matrix, while final concept heads fitted on the full outer training fold predict the test fold (Figure~\ref{fig:xfit}). Both variants are computed on identical outer folds so their paired difference isolates the training-convention effect. All Cycle-2 confirmatory claims use the cross-fitted variant.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{fig_crossfit_protocol.png}
+\caption{Cycle-2 cross-fitted label-head training versus the legacy in-sample convention. The outer test fold is never used to fit any stage.}\label{fig:xfit}
+\end{figure}
+
+\section{Model Formulation}
+Let \(z\in\mathbb R^{128}\) be the transformed frozen feature vector and let \(c_j\) denote concept \(j\). Each concept head estimates
+\[
+\hat p_j(c_j\mid z)=\operatorname{softmax}(W_j z+b_j).
+\]
+For a soft bottleneck, the label head receives concatenated class-probability vectors:
+\[
+\hat y_{\mathrm{soft}}=g\left(\hat p_1,\ldots,\hat p_K\right).
+\]
+For a hard bottleneck, each concept distribution is replaced by a one-hot vector at its maximum-probability class:
+\[
+\tilde c_j=\operatorname{onehot}\left(\arg\max_k \hat p_j(k\mid z)\right),
+\qquad
+\hat y_{\mathrm{hard}}=g(\tilde c_1,\ldots,\tilde c_K).
+\]
+The black-box comparator is a logistic regression model directly mapping \(z\) to the binary label. Oracle concept conditions use true concept labels and are references for the information available in the annotated concepts; they are not image-only deployable systems.
+
+\section{Cross-Validation and Experimental Conditions}
+Session 30 uses repeated five-fold cross-validation with ten repeats. Two fold schemes are compared: random stratified folds and stratified group folds using the first directory prefix in the Derm7pt path. There are 33 normalized prefix groups. The prefix is diagnosis-coded and several groups are single-class; therefore grouped folds are partly class-disjoint. The random-versus-grouped contrast is a folding-scheme effect and must not be described as a pure leakage estimate or patient-level split.
+
+The primary Session-30 conditions are the black-box comparator (BB), hard three-concept CBM (CBM3-L), soft three-concept CBM (CBM3-S), and a seven-concept oracle (OR7), with three-level and binary concept encodings evaluated where applicable. Repeat-level confidence intervals summarize split-seed variability on the fixed 534 cases. Pooled-OOF bootstrap intervals resample cases from repeat-averaged predictions. These estimands answer different questions and are both retained.
+
+\subsection{Equivalence Testing (Cycle 2, E2)}
+The primary Cycle-2 contrast is cross-fitted soft CBM3 (3-level) minus black box under grouped folds. Following noninferiority reporting standards~\citep{piaggio2006consort}, margins of $\pm0.05$ (primary), $\pm0.03$ and $\pm0.02$ AUROC (sensitivity) were preregistered before any Cycle-2 run. Equivalence at margin $m$ is claimed only if the 90\% DeLong paired confidence interval~\citep{delong1988auc} (the TOST interval at $\alpha=0.05$~\citep{schuirmann1987tost,lakens2017equiv}) lies entirely inside $\pm m$; the smallest established margin is reported. Case-bootstrap intervals (2,000 resamples) are reported alongside. For scale, the Hanley--McNeil standard error of a single AUROC at $n=534$ with 149 positives is approximately 0.024~\citep{hanley1982auc}, so a 0.02 margin is below single-model resolution on this dataset. A confidence interval merely containing zero is reported as inconclusive, never as parity.
+
+\subsection{Unfiltered-Pool Reconstruction (Cycle 2, E3)}
+The 609-case pre-filter pool (official train+validation minus the 7 PD-06 exclusions) was reconstructed with three hard gates, any of which would abort E3: (i) the 534 feature rows of the filtered pool occur in the 609-row feature file in identical relative order (exact row matching); (ii) the 75 remaining rows are precisely the inconsistency-filter exclusions and are all non-melanoma; (iii) labels and 3-level concepts match manifest/meta-derived values for all 609 cases, and the located subset matches \texttt{primary\_splits.csv} exactly. E3 repeats the E1 protocol (legacy and cross-fitted) on this pool with ResNet-50 only, because CLIP features exist only for the filtered pool. Filtered-versus-unfiltered comparisons are reported descriptively with intervals; they are not paired tests (different case sets).
+
+\subsection{Folding Dissection and Concept Value (Cycle 2, E4--E5)}
+E4 adds: a per-fold prevalence census (random versus grouped generators); leave-one-prefix-out evaluation (33 folds, cross-fitted); and a prefix-permutation null (group labels shuffled preserving group sizes, 3 permutations, ResNet-50), under which grouped folds should behave like random folds if prefix identity carries the effect. E5 (grouped, cross-fitted) evaluates a 7-concept soft bottleneck, its seven leave-one-concept-out reductions, and seven single-concept bottlenecks sharing one concept-head set per fold, giving deterministic per-concept values to complement the agent experiment.
+
+\section{Cross-Dataset Transfer}
+ResNet-50 models are fitted on one cohort and evaluated on the other in both directions. Five shared concepts are used. The PH\textsuperscript{2} direction has 200 cases and 40 melanoma positives; the Derm7pt direction uses the 534-case filtered pool. Differences are estimated with case-bootstrap intervals. The smaller PH\textsuperscript{2} training cohort and potential domain shift are jointly present in the PH\textsuperscript{2}-to-Derm7pt direction.
+
+\section{Calibration}
+Calibration is assessed descriptively from repeat-averaged out-of-fold probabilities without refitting the predictive models. Reported quantities include calibration intercept and slope, expected calibration error (ECE), and Brier score. Because probabilities are averaged across ten CV repeats, the resulting calibration metrics describe the repeat-averaged predictor, not a single fitted model or deployed model. Cycle 2 (E6) re-audits calibration on cross-fitted grouped pooled OOF predictions following the hierarchy of~\citep{vancalster2016cal,vancalster2019cal}, with case-bootstrap (1,000 resamples) confidence intervals for slope and ECE, and retains the legacy soft condition as the comparator that isolates the training-convention effect on calibration.
+
+\section{Agent Identifiability}
+The Session-33 agent experiment uses Ollama Qwen2.5-3B at temperature 0.7, with ten paired draws per arm. The guideline arm prompt explicitly lists the major checklist criteria; the unconstrained arm receives a more general task prompt. Twenty calls were logged, 19 were valid, and one invalid draw was excluded. Bank divergence was defined by non-zero Jaccard distance. Downstream evaluation used the annotated subset of each generated bank, one grouped five-fold split, and a binary hard CBM. Because the draws mode-collapsed to one distinct guideline bank and four distinct unconstrained banks (three distinct downstream unconstrained AUROCs), the archived paired interval is optimistic and the effective sample size is much smaller than nine independent pairs.
+
+\section{Prefix Debiasing and Concept-Label Noise}
+The prefix-debiased CBM (PD-CBM) uses inverse-propensity weights estimated within each training fold, clipped to [0.25, 4], for concept-head fitting; the label head is unweighted. The official-test extension uses an amended alignment file after two cases were filtered to reconcile a 395-versus-393 row mismatch. That test file had been used repeatedly in earlier debugging and two lesion stems overlap the analysis pool, so the evaluation is reporting-only and not a pristine holdout.
+
+The concept-label-noise experiment applies uniform random corruption at 0\%, 5\%, 10\%, and 20\% to concept labels in a single grouped fold split with one noise seed. It is a synthetic sensitivity analysis, not a model of dermatologist disagreement and not evidence from a clinician study.
+
+\section{Evaluation Metrics}
+The principal discrimination metric is area under the receiver operating characteristic curve (AUROC). For binary labels,
+\[
+\mathrm{AUROC}=\Pr(s(X^+)>s(X^-)),
+\]
+where \(s(\cdot)\) is the model score for the positive class. Calibration slope is estimated from a logistic recalibration model; ECE is the weighted absolute difference between empirical accuracy and mean confidence across bins. The Brier score is the mean squared error of predicted probabilities. Accuracy is reported only where available and is not substituted for AUROC. Confidence intervals and p-values are quoted only where archived.

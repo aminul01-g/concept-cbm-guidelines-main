@@ -1,0 +1,31 @@
+{
+  "provenance": "audit-added 2026-12-09; replicates notebook section 2 pooled_boot exactly",
+  "source_predictions": "experiments/prefix_grouped_cv_encoding/oof_predictions_v2.npz",
+  "estimand": "pooled repeat-averaged OOF (ensemble), soft CBM3-S-3lvl minus BB, case bootstrap",
+  "results": {
+    "r50 random": {
+      "point": -0.004497515906911942,
+      "ci95_low": -0.030708313763561226,
+      "ci95_high": 0.022548333524548655,
+      "B": 2000
+    },
+    "r50 grouped": {
+      "point": -0.003625904297045235,
+      "ci95_low": -0.029199563894252153,
+      "ci95_high": 0.021681079886692503,
+      "B": 2000
+    },
+    "dermlip random": {
+      "point": 0.0016909265231415116,
+      "ci95_low": -0.014375302305465248,
+      "ci95_high": 0.01906012876928731,
+      "B": 2000
+    },
+    "dermlip grouped": {
+      "point": 0.007077486272117128,
+      "ci95_low": -0.009774811578697449,
+      "ci95_high": 0.024227792507970622,
+      "B": 2000
+    }
+  }
+}

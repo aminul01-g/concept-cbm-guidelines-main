@@ -1,0 +1,525 @@
+\documentclass[preprint,11pt,numbers]{elsarticle}
+% Submission version for Artificial Intelligence in Medicine (Elsevier), prepared 2026-12.
+% Content is identical to journal-manuscript/main.tex (preserved draft) except:
+%  (1) publisher elsarticle template, (2) abstract compressed to the venue word limit,
+%  (3) Highlights and Elsevier declaration sections added,
+%  (4) Data and code availability paragraph rewritten (the draft's unescaped
+%      backticks/asterisks rendered garbled in the draft PDF; see submission audit),
+%  (5) two bibliography records corrected against publisher/arXiv metadata.
+% Items marked AUTHOR TO CONFIRM must be completed by the authors before submission;
+% they are factual author-specific declarations and were not invented here.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\parskip}{4pt}
+
+\journal{Artificial Intelligence in Medicine}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Cross-fitted concept bottlenecks on Derm7pt: equivalence testing, folding
+sensitivity, and the filtered-pool effect}
+
+\author[1]{Md Aminul Islam Bhuiyan Amin}\corref{cor1}
+\author[1]{AL Imran Khan}
+\author[1]{Parvez Hasan Sharif}
+\cortext[cor1]{Corresponding author. Contact via the public repository
+\url{https://github.com/aminul01-g/concept-cbm-guidelines}. AUTHOR TO CONFIRM:
+institutional email address required by the journal before submission.}
+
+\begin{affiliation}[1]
+Department of Computer Science and Engineering, Bangladesh University of Business and
+Technology (BUBT), Dhaka, Bangladesh
+\end{affiliation}
+
+\begin{abstract}
+\textbf{Background.} Concept bottleneck models (CBMs) are often reported to match
+black-box accuracy, but equivalence claims on Derm7pt rest on three unexamined choices: in-sample
+label-head training, random folds although filename prefixes are diagnosis-coded,
+and a label-dependently filtered pool.
+\textbf{Methods.} In this preregistered study (frozen ResNet-50/CLIP features; logistic heads;
+repeated 5-fold CV) we (E1) compare
+in-sample (legacy) versus cross-fitted label-head training, (E2) test soft-CBM/black-box
+equivalence with DeLong confidence intervals against preregistered margins
+(0.05/0.03/0.02), (E3) repeat contrasts on the unfiltered 609-case pool, (E4) dissect folding
+(leave-one-prefix-out; permutation null), (E5) decompose per-concept value, and
+(E6) audit calibration.
+\textbf{Results.} Cross-fitting lowered AUROC slightly (soft $-0.001$ to $-0.004$; hard grouped
+ResNet-50 $-0.010$): legacy estimates were mildly optimistic. On the filtered 534-case pool, soft CBM trailed the black box by $-0.006$
+(ResNet-50) and $-0.004$ (CLIP) single-model; pooled differences
+were $-0.003$/$-0.004$, with 90\% DeLong intervals inside $\pm0.03$ but not
+$\pm0.02$: equivalence at 0.03, not 0.02. Hard bottlenecks trailed robustly
+(per-repeat $-0.054$ to $-0.072$). On the unfiltered pool the soft gap widened to
+$-0.020$ pooled; oracle AUROC fell 0.957$\rightarrow$0.924. Permuted-prefix folds
+behaved like random folds (pooled AUROC 0.795--0.798 vs.\ 0.804 random, 0.778 grouped),
+consistent with prefix identity carrying the grouping effect. Cross-fitting rotated calibration slopes across
+1.0 (ResNet-50 soft: 0.68 $\rightarrow$ 1.23).
+\textbf{Conclusions.} ``Mediation costs nothing'' holds on Derm7pt only in qualified
+form: soft mediation, cross-fitted training, pooled estimand, filtered pool, margin
+0.03. We recommend preregistered margins/estimands, cross-fitted label heads, and
+unfiltered-pool sensitivity as minimum reporting standards.
+\end{abstract}
+
+\begin{keyword}
+concept bottleneck model \sep Derm7pt \sep equivalence testing \sep cross-fitting \sep
+grouped cross-validation \sep calibration \sep medical imaging
+\end{keyword}
+
+\begin{highlights}
+\item Cross-fitting lowers AUROC slightly: legacy CBM estimates were mildly optimistic.
+\item Soft CBM is equivalent to the black box within $\pm0.03$ AUROC pooled, not $\pm0.02$.
+\item The asymmetric filter flatters all models: oracle AUROC 0.957 to 0.924 unfiltered.
+\item Prefix identity, not fold construction, carries the grouped-fold effect.
+\item Cross-fitting rotates calibration across 1.0 (ResNet-50 soft slope 0.68 to 1.23).
+\end{highlights}
+
+\end{frontmatter}
+
+\section{Introduction}
+Concept bottleneck models (CBMs) route predictions through human-named intermediate
+concepts, promising interpretability and test-time intervention without an accuracy
+cost \cite{koh2020}. For dermoscopic melanoma classification, Derm7pt \cite{kawahara2019}
+is the natural testbed: images carry binary diagnosis labels and annotations for the
+seven criteria of the seven-point checklist \cite{argen1998}, itself a diagnostic
+scoring rule. A large subsequent literature has improved CBM accuracy under incomplete
+supervision \cite{espinosa2022}, characterised concept leakage in soft bottlenecks
+\cite{havasi2022,mahinpei2021}, attached bottlenecks post hoc \cite{yuksekgonul2023},
+generated concepts with language models \cite{oikarinen2023}, and --- most recently ---
+shown that Derm7pt's checklist annotations are internally inconsistent for a substantial
+minority of cases, capping hard-CBM accuracy and motivating filtered benchmark variants
+\cite{napoles2026}.
+
+Three measurement choices, rarely examined together, determine whether a reported
+``no accuracy cost'' finding is trustworthy. First, the \emph{sequential} training
+convention fits the label head on concept-head predictions for the same training
+cases the concept heads were fitted on (in-sample probabilities). Stacked
+generalization theory says the meta-learner should instead be trained on out-of-fold
+base predictions \cite{wolpert1992}; in-sample training is known to distort the
+meta-learner's reliance on base outputs. Second, equivalence is usually asserted from
+a non-significant difference or a CI containing zero, without a preregistered margin
+--- despite reporting standards for noninferiority/equivalence claims requiring the
+margin to be stated in advance and the CI judged against it \cite{piaggio2006,
+schuirmann1987,lakens2017}. Third, evaluations use random folds although grouped
+cross-validation is the standard guard against source leakage in medical imaging
+\cite{roberts2021,yagis2021}, and Derm7pt's only available grouping variable ---
+filename prefix --- is diagnosis-coded.
+
+This paper is a preregistered measurement study of those three choices on Derm7pt,
+with frozen image features. It makes no claim to a new model, dataset, or clinical
+system. Its contributions are: (i) a paired cross-fitted estimate of the CBM
+mediation cost on Derm7pt (a measurement contribution; no systematic-review novelty claim is made), paired against the legacy in-sample protocol on identical
+folds; (ii) an explicit equivalence test (DeLong/TOST \cite{delong1988}) at margins
+0.05/0.03/0.02 instead of ``no significant difference'' language; (iii) a quantified
+filtered-vs-unfiltered pool contrast, including exact reconstruction of the
+609-case pre-filter pool; (iv) a folding dissection (leave-one-prefix-out and a
+prefix-permutation null) separating prefix identity from fold construction;
+(v) a deterministic per-concept value decomposition; and (vi) a calibration audit
+of the cross-fitted models \cite{vancalster2016,vancalster2019}.
+
+\section{Related work}
+CBMs were introduced by Koh et al.\ \cite{koh2020}; concept embedding models
+\cite{espinosa2022} relax the bottleneck dimensionality; Havasi et al.\
+\cite{havasi2022} and Mahinpei et al.\ \cite{mahinpei2021} show soft concept
+representations leak task information beyond the named concepts, undermining naive
+interpretations of downstream weights. Post-hoc CBMs \cite{yuksekgonul2023} and
+label-free CBMs \cite{oikarinen2023} remove the need for concept annotations at the
+cost of relying on vision--language representations. None of these lines reports the
+mediation cost under cross-fitted label-head training with an explicit equivalence
+margin on Derm7pt.
+
+Grouped-versus-random CV leakage is quantified for brain MRI \cite{yagis2021} and
+source confounding is documented as a fatal flaw class in medical ML \cite{roberts2021},
+but neither is applied to CBM equivalence claims, and neither considers a
+diagnosis-coded grouping variable. N\'apoles et al. \cite{napoles2026} analyse Derm7pt concept
+inconsistency with rough-set theory (92.1\% hard-CBM accuracy ceiling on the full
+dataset) and propose symmetric and asymmetric Derm7pt+ filters; the asymmetric
+filter --- retain all melanoma cases, delete conflicting non-melanoma cases --- is
+the same strategy that produced the 534-case pool studied here (restricted to
+official train+validation). That paper evaluates hard CBMs across backbones on the
+filtered variants; it does not measure how filtering, folding, training convention,
+and estimand jointly affect soft-vs-black-box equivalence claims, which is the slot
+the present study occupies.
+
+\section{Methods}
+\subsection{Data and pools}
+Derm7pt \cite{kawahara2019} contains 1,011 dermoscopic cases with diagnosis and
+seven 3-level checklist concepts. Official train+validation contains 616 cases; after
+excluding 7 non-dermoscopic images (below), the pre-filter pool is 609 cases
+(149 melanoma, 24.5\%). \textbf{Filtered pool (n=534):} an asymmetric inconsistency
+filter deletes 75 non-melanoma cases whose raw concept profiles conflict with their
+label, retaining all melanoma cases; prevalence rises to 27.9\%. This pool is the
+primary analysis set, inherited from the project's frozen record. \textbf{Unfiltered
+pool (n=609, E3):} reconstructed exactly --- identities are gated three ways (feature
+rows of the 534 pool occur in the 609-row feature file in identical relative order;
+the 75 remaining rows are precisely the recovered cases, all non-melanoma; (label,
+concepts) match manifest/meta for all 609). The official test split and the project's
+80-case split were used repeatedly during prior debugging and are reporting-only;
+they are not used for any Cycle-2 claim. Derm7pt has no patient identifiers; the
+filename prefix (33 groups in the filtered pool, 9 single-class) is a diagnosis-coded
+source directory, not a patient or site ID (Cram\'er's V with label $\approx0.61$).
+PH\textsuperscript{2} (200 cases, 40 melanoma) was used only in prior-session
+consistency checks \cite{mendonca2013} and is not part of the confirmatory analyses.
+
+Encoders are frozen features: ResNet-50 (2,048-d) and CLIP ViT-B/16 (512-d; its feature artifact carries a permissive-use assertion that was not independently verified) as the primary line; DermLIP ViT-B/16 features
+(research-use-only licence, row alignment assumed) appear only as a grouped-fold
+sensitivity analysis and never in a primary claim.
+
+\subsection{Model protocol (identical to the frozen Session-30 v2 protocol)}
+Within each outer training fold: StandardScaler $\rightarrow$ PCA-128 (randomized
+SVD) $\rightarrow$ per-concept logistic heads ($C{=}0.01$) $\rightarrow$ label head
+($C{=}1.0$); black box is a logistic head ($C{=}0.01$) directly on PCA features;
+oracle heads ($C{=}1.0$) use true concepts. The 3-concept bank (CBM3) is pigment
+network, dots-and-globules, blue-whitish veil (the checklist major criteria), with
+both the native 3-level encoding (one-hot class probabilities) and a binary collapse
+(positive-finding indicators). Soft bottlenecks pass probabilities; hard bottlenecks
+pass argmax/thresholded indicators. Repeated 5-fold CV $\times$10 repeats: random
+stratified folds (seed 20261205) and prefix-grouped StratifiedGroupKFold (seeds
+777000$+r$), identical across all conditions and both training variants.
+
+\subsection{Cross-fitted label-head training (E1)}
+For the cross-fitted variant, each outer training fold is split internally (5-fold;
+stratified, or prefix-grouped within training when the outer scheme is grouped;
+seed $910000{+}100r{+}f$). Concept heads fitted on inner-training cases predict
+inner-test cases, yielding an out-of-fold concept matrix for every training case;
+the label head is fitted on that matrix. Final concept heads are then fitted on the
+full outer training fold and applied to the outer test fold (Fig.~1). The legacy
+variant is identical except the label head is trained on in-sample concept
+probabilities. Both variants are computed on identical folds, so their difference
+isolates the training-convention effect. All Cycle-2 confirmatory claims use the
+cross-fitted variant; legacy results are reported as the paired comparator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_protocol.png}
+\caption{Protocol. The scaler, PCA, concept heads, and label head are fitted only on
+outer training data. Legacy training fits the label head on in-sample concept
+probabilities; cross-fitted training fits it on inner out-of-fold concept predictions
+(stacked generalization \cite{wolpert1992}).}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{Estimands and uncertainty}
+Two estimands are reported throughout, because they answer different questions and
+can disagree. \textbf{Per-repeat} (single-model): AUROC per repeat on out-of-fold
+predictions; contrasts are paired differences over the 10 repeats with t-CIs ---
+split-seed variability on a fixed dataset, \emph{not} population sampling error.
+\textbf{Pooled OOF} (ensemble): repeat-averaged out-of-fold probabilities scored
+once; uncertainty by case bootstrap (2,000 resamples) and DeLong's method
+\cite{delong1988} for paired differences. Repeat-averaging is an ensemble of ten
+models, which shrinks gaps relative to the single-model estimand; both are reported
+and neither is cherry-picked.
+
+\subsection{Equivalence testing (E2)}
+Primary contrast: cross-fitted soft CBM3 (3-level) minus black box, grouped folds,
+pooled OOF, ResNet-50 and CLIP separately. Per noninferiority reporting standards
+\cite{piaggio2006}, margins were preregistered (0.05 primary, the project's earlier
+equivalence margin; 0.03 and 0.02 sensitivity) before any Cycle-2 run. Equivalence
+at margin $m$ is claimed only if the 90\% DeLong CI (TOST at $\alpha{=}0.05$
+\cite{schuirmann1987,lakens2017}) lies inside $\pm m$; we report the smallest
+established margin. A CI containing zero is reported as inconclusive unless this
+criterion is met. For scale, the Hanley--McNeil SE of a single AUROC at $n{=}534$
+(149 positives, AUROC$\approx$0.78) is $\approx$0.024 \cite{hanley1982}: margins of
+0.02 are below the resolution of a single-model comparison on this dataset.
+
+\subsection{Ancillary analyses}
+E3 repeats E1 on the unfiltered pool (ResNet-50; CLIP features exist only for the
+filtered pool). E4 adds leave-one-prefix-out (33 folds), a permutation null
+(prefix labels shuffled preserving group sizes, 3 permutations), and a fold
+prevalence census. E5 (grouped, cross-fitted) evaluates a 7-concept soft bottleneck,
+its seven leave-one-concept-out reductions, and seven single-concept bottlenecks,
+sharing one concept-head set per fold. E6 audits calibration (intercept/slope by
+logistic recalibration, 10-bin equal-count ECE, Brier; case-bootstrap CIs)
+\cite{vancalster2016,vancalster2019} on grouped pooled OOF predictions. The published
+seven-point rule (project scoring convention, notebook \S1: weights
+$[2,1,1,1,1,2,2]$ on positive-finding indicators) is recomputed on both pools as a
+parameter-free reference. The study was preregistered before execution
+(\texttt{research\_audit/CYCLE2\_PREREGISTRATION.md}); frozen prior artifacts were
+hash-manifested and never overwritten.
+
+\section{Results}
+\subsection{E1: cross-fitting does not rescue the bottleneck}
+Legacy arms reproduce the frozen Session-30/36 numbers exactly (e.g.\ ResNet-50
+grouped black box 0.7673, legacy soft CBM3 0.7630; CLIP grouped 0.8243 / 0.8225),
+confirming protocol identity. Cross-fitting \emph{lowered} AUROC slightly: soft
+3-level $-0.001$ to $-0.004$ across encoders/schemes (most repeat CIs include 0;
+CLIP random $-0.0039$ $[-0.0059,-0.0019]$), binary soft similar, and hard grouped
+ResNet-50 $-0.0099$ $[-0.0190,-0.0008]$ (binary $-0.0145$). The in-sample flaw was
+therefore mildly optimistic --- chiefly for hard bottlenecks under grouping --- and
+correcting it does not change any qualitative conclusion. Under the corrected
+protocol (grouped folds, per-repeat estimand), soft CBM3 minus black box is
+$-0.0056$ $[-0.0119,+0.0007]$ (ResNet-50) and $-0.0043$ $[-0.0085,0.0000]$ (CLIP);
+hard CBM3 trails by $-0.0543$ and $-0.0717$ respectively (Fig.~2, Table~1). The
+DermLIP sensitivity arm shows the same pattern ($+0.0049$ soft, $-0.0414$ hard).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_e1_gaps.png}
+\caption{E1 grouped-fold mediation gaps under cross-fitted training (per-repeat
+estimand, single-model). Dashed lines: $\pm0.03$ and $\pm0.05$ AUROC margins.
+DermLIP is a licence-restricted sensitivity encoder.}
+\label{fig:e1gaps}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Grouped-fold AUROC (per-repeat mean over 10 repeats), filtered 534 pool.
+Cross-fitted (xfit) primary; legacy shown for the paired contrast.}
+\label{tab:e1}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Encoder & Variant & BB & Soft CBM3 & Hard CBM3 & Soft$-$BB & Hard$-$BB \\
+\midrule
+ResNet-50 & legacy & 0.767 & 0.763 & 0.723 & $-0.004$ & $-0.044$ \\
+          & xfit   & 0.767 & 0.762 & 0.713 & $-0.006$ & $-0.054$ \\
+CLIP      & legacy & 0.824 & 0.823 & 0.759 & $-0.002$ & $-0.065$ \\
+          & xfit   & 0.824 & 0.820 & 0.753 & $-0.004$ & $-0.072$ \\
+DermLIP$^{*}$ & legacy & 0.875 & 0.882 & 0.836 & $+0.007$ & $-0.039$ \\
+          & xfit   & 0.875 & 0.880 & 0.834 & $+0.005$ & $-0.041$ \\
+\bottomrule
+\end{tabular}}
+
+\par\footnotesize $^{*}$Sensitivity only (research-use-only features). Oracle
+(7 true concepts) AUROC: 0.957 (3-level) / 0.959 (binary) grouped, both encoders.
+\end{table}
+
+\subsection{E2: equivalence at 0.03 (pooled estimand), not at 0.02}
+In the pooled repeat-averaged estimand, soft-minus-black-box differences are
+$-0.003$ (ResNet-50; 90\% DeLong CI $[-0.027,+0.021]$; bootstrap 95\% CI
+$[-0.031,+0.024]$) and $-0.004$ (CLIP; 90\% CI $[-0.024,+0.016]$). Both 90\% CIs
+lie inside $\pm0.03$ but not $\pm0.02$: \textbf{equivalence is established at
+margin 0.03 and not at 0.02} (TOST $p$ at 0.05: 0.0007 and 0.0001; Holm-adjusted
+across the two primary contrasts: 0.0007 / 0.0001). The DermLIP sensitivity arm
+also establishes 0.03 equivalence (diff $+0.006$, 90\% CI $[-0.008,+0.021]$).
+Hard bottlenecks are not equivalent at any preregistered margin under grouping
+(ResNet-50 pooled diff $-0.025$, 90\% CI $[-0.053,+0.004]$ --- just outside
+$\pm0.05$; CLIP $-0.039$, $[-0.066,-0.013]$). Crucially, pooled gaps are
+systematically smaller than per-repeat gaps for hard CBMs (e.g.\ CLIP $-0.072$
+per-repeat vs $-0.039$ pooled) because repeat-averaging ensembles ten models:
+equivalence claims must name their estimand (Fig.~3).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_e2_equivalence.png}
+\caption{E2: pooled-OOF AUROC differences (cross-fitted CBM minus black box) with
+90\% (red, TOST) and 95\% (black) DeLong CIs against preregistered margins
+$\pm0.02/\pm0.03/\pm0.05$.}
+\label{fig:e2}
+\end{figure}
+
+\subsection{E3: the filtered pool flatters every condition}
+On the unfiltered 609-case pool (ResNet-50, grouped, cross-fitted), AUROCs fall
+across the board: black box 0.767$\rightarrow$0.755, soft CBM3 0.762$\rightarrow$0.730,
+hard CBM3 0.713$\rightarrow$0.705, oracle 0.957$\rightarrow$0.924 (Fig.~4). The
+parameter-free seven-point rule falls from 0.953 (filtered) to 0.926 (unfiltered).
+The soft-minus-black-box gap widens in both estimands (grouped per-repeat $-0.006\rightarrow-0.026$;
+grouped pooled $-0.003\rightarrow-0.020$, 90\% CI $[-0.049,+0.009]$ unfiltered) --- pooled
+equivalence at 0.05 on the unfiltered pool (the CI is not inside $\pm0.03$, so
+$\pm0.03$ equivalence does not hold there either). Because the 75 deleted cases are exclusively non-melanoma with
+label-contradicting concepts, the filter removes exactly the cases on which a
+concept-mediated model must fail; filtered-pool AUROCs and gaps therefore do not
+estimate performance on unfiltered clinical populations \cite{napoles2026}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_e3_pools.png}
+\caption{E3: grouped-fold AUROC (per-repeat mean) on the filtered 534-case pool vs
+the reconstructed unfiltered 609-case pool (ResNet-50, cross-fitted).}
+\label{fig:e3}
+\end{figure}
+
+\subsection{E4: prefix identity, not fold construction, carries the grouping effect}
+Grouped test-fold prevalence ranges 0.22--0.35 (random: 0.274--0.280); no grouped
+test fold is single-class, although 9 of 33 prefixes are single-class sources.
+Leave-one-prefix-out pooled AUROCs (ResNet-50: black box 0.766, soft xfit 0.758,
+hard xfit 0.697; CLIP: 0.821 / 0.812 / 0.727) track the 10$\times$5 grouped results,
+so the grouping penalty is not an artefact of 5-fold composition. Under the
+permutation null (group labels shuffled, sizes preserved), ResNet-50 black-box
+AUROC returns to pooled 0.795--0.798 --- close to random-fold pooled (0.804) and
+above true-grouped pooled (0.778) --- consistent with prefix \emph{identity} (same-source
+lesions in training and test under random folds) carrying the
+random-vs-grouped difference (3 permutations, ResNet-50 only, descriptive; no paired
+interval computed), modulated by the moderate prevalence imbalance above.
+
+\subsection{E5: which concepts carry the bottleneck?}
+A 7-concept soft bottleneck differed from the black box in the per-repeat estimand
+(no equivalence margin was tested for CBM7-S): ResNet-50 $+0.010$
+$[+0.003,+0.016]$ vs BB; CLIP $-0.002$ $[-0.006,+0.003]$), while the 3-concept
+major-criteria bank trails the 7-concept bank by $-0.015$ (ResNet-50) / $-0.003$
+(CLIP). Leave-one-out costs (vs 7-concept, Fig.~5): blue-whitish veil is the most
+valuable concept on ResNet-50 ($-0.012$ when dropped), followed by dots-and-globules
+($-0.006$; on CLIP the ranking reverses --- dots-and-globules is the largest drop,
+$-0.007$, blue-whitish veil only $-0.003$); dropping vascular structures \emph{improves} ResNet-50 by $+0.003$.
+As singletons, dots-and-globules is by far the strongest concept (within 0.031 /
+0.013 AUROC of the full 7-concept bank), whereas pigment-network-only and
+vascular-only bottlenecks collapse ($-0.16$ to $-0.21$). Concept value is thus
+concentrated and encoder-dependent --- a deterministic alternative to downstream
+claims from small LLM concept-bank experiments, which in this project's frozen
+record changed bank choice without a detectable downstream effect (Session 33:
+$-0.016$ $[-0.066,+0.035]$, one 3B model).
+
+\subsection{E6: discrimination equivalence is not calibration equivalence}
+Cross-fitting rotates calibration (grouped pooled OOF, Table~2, Fig.~6). ResNet-50
+black-box slope is 0.63 (overconfident, ECE 0.065); legacy soft slope 0.68 becomes
+1.23 [0.97, 1.49] after cross-fitting (ECE 0.054) --- now mildly underconfident,
+because the label head is trained on noisier out-of-fold concept probabilities.
+CLIP black box is well calibrated (slope 1.01, ECE 0.028); its cross-fitted soft
+slope is 1.18 (ECE 0.042). AUROC parity therefore coexists with encoder-dependent,
+training-convention-dependent miscalibration \cite{vancalster2019}: probability
+outputs are not interchangeable across these protocols.
+
+\begin{table}[t]
+\centering\small
+\caption{E6 calibration on grouped pooled OOF predictions (cross-fitted unless
+stated). Slope 1.0 = ideal; ECE over 10 equal-count bins.}
+\label{tab:e6}
+\begin{tabular}{llll}
+\toprule
+Encoder & Condition & Slope [95\% boot CI] & ECE \\
+\midrule
+ResNet-50 & Black box & 0.63 [0.49, 0.78] & 0.065 \\
+          & Soft CBM3 (legacy) & 0.68 [0.54, 0.82] & 0.067 \\
+          & Soft CBM3 (xfit) & 1.23 [0.97, 1.49] & 0.054 \\
+          & Hard CBM3 (xfit) & 1.31 [1.03, 1.60] & 0.060 \\
+CLIP      & Black box & 1.01 [0.82, 1.24] & 0.028 \\
+          & Soft CBM3 (xfit) & 1.18 [0.98, 1.40] & 0.042 \\
+          & Hard CBM3 (xfit) & 1.34 [1.09, 1.61] & 0.057 \\
+DermLIP$^{*}$ & Black box / Soft (xfit) & 1.00 / 1.18 & 0.035 / 0.034 \\
+\bottomrule
+\end{tabular}
+
+\par\footnotesize $^{*}$Sensitivity encoder.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_e5_loco.png}
+\caption{E5: leave-one-concept-out effect on the 7-concept soft bottleneck
+(per-repeat paired differences vs CBM7-S, grouped folds).}
+\label{fig:e5}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig6_e6_reliability.png}
+\caption{E6: reliability curves (10 equal-count bins, grouped pooled OOF) for the
+black box and cross-fitted soft/hard bottlenecks.}
+\label{fig:e6}
+\end{figure}
+
+\section{Discussion}
+The defensible form of ``concept mediation costs nothing'' on Derm7pt is narrow:
+\emph{soft} mediation, \emph{cross-fitted} label-head training, \emph{pooled}
+estimand, \emph{filtered} pool, equivalence \emph{margin 0.03}. Relax any qualifier
+and the claim weakens: the single-model estimand shows a small (-0.004 to -0.006)
+but repeat-consistent soft deficit; the unfiltered pool widens the gap to -0.020
+(pooled); hard mediation trails by 0.041--0.077 in the single-model (per-repeat) estimand across
+the protocols examined (grouped: 0.041--0.072). Cross-fitting, the theoretically correct training
+convention \cite{wolpert1992}, changes AUROC little but calibration materially ---
+a reminder that discrimination audits alone cannot certify probability outputs
+\cite{vancalster2019}.
+
+Three broader lessons follow. First, \emph{filtering is an intervention on the
+estimand, not a preprocessing detail}: an asymmetric consistency filter that deletes
+only label-contradicting benign cases \cite{napoles2026} inflates oracle AUROC by
+0.033 and halves the measured mediation gap. Benchmarks built on filtered variants
+must report unfiltered-pool sensitivity. Second, \emph{folding scheme is part of the
+hypothesis}: with a diagnosis-coded grouping variable, random folds leak source
+identity (permutation null, E4), while grouped folds mix leakage removal with
+prevalence shift (0.22--0.35 fold prevalence) --- both must be reported, neither is
+a pure ``leakage estimate''. Third, \emph{equivalence needs a margin and an
+estimand}: at $n{=}534$ with 149 positives, margins below $\approx$0.03 AUROC are
+not resolvable for a single model \cite{hanley1982,delong1988}, and pooled
+repeat-averaged estimands answer an ensemble question that single-model deployment
+claims cannot borrow.
+
+Prior frozen-session evidence (legacy protocol, reported here only as context)
+points the same way: cross-cohort transfer is direction-dependent and the
+true-concept rule transfers best \cite{kawahara2019}; a prefix-debiasing remedy
+reduced grouped AUROC; synthetic concept-label noise degrades performance roughly
+proportionally to rate. An LLM concept-bank experiment changed which concepts were
+selected without a detectable downstream gain, motivating the deterministic
+concept-value analysis (E5) instead of agent-based downstream claims. No clinician
+validation of explanations or interventions was performed; the study is a
+measurement audit on public research data and supports no clinical use.
+
+\subsection*{Limitations}
+(1) Single small public dataset (534 filtered / 609 unfiltered cases, 149
+melanomas); PH\textsuperscript{2} transfer evidence is prior-session and
+40-positive. (2) No patient identifiers exist in Derm7pt: patient-level independence
+cannot be verified, and prefix grouping is a partial, diagnosis-coded proxy.
+(3) Frozen features with linear heads and PCA-128: absolute levels are
+protocol-bound and do not estimate end-to-end CBMs; remedies tested in prior
+sessions (nonlinear/distilled/hybrid heads) did not close the oracle gap, but
+other architectures might. (4) Per-repeat CIs measure split-seed variability on a
+fixed case set, not population sampling error; only pooled-OOF intervals resample
+cases, and they target the ensemble estimand. (5) The 3-concept bank is inherited
+from the project record; E5 mitigates but does not eliminate bank-choice
+arbitrariness. (6) DermLIP features are research-use-only with assumed row alignment
+(sensitivity arm only). (7) No human/clinician evaluation of explanation utility,
+interventions, or trace faithfulness was conducted.
+
+\section{Conclusions}
+With cross-fitted training, explicit margins, both estimands, grouped folds, and an
+unfiltered-pool sensitivity analysis, the Derm7pt evidence supports a qualified
+statement: a soft three-concept bottleneck is equivalent to a black box within
+0.03 AUROC in the pooled estimand on the filtered pool, trails slightly as a single
+model, trails more on the unfiltered pool, and is miscalibrated differently than
+its black-box comparator. Hard bottlenecks trail robustly. Reporting standards ---
+preregistered margin and estimand, cross-fitted label heads, folding disclosure,
+and filtered/unfiltered contrasts --- would make future CBM equivalence claims
+interpretable rather than protocol artefacts.
+
+
+\section*{CRediT authorship contribution statement}
+AUTHOR TO CONFIRM (all authors): each author must supply their CRediT roles
+(Conceptualization; Data curation; Formal analysis; Funding acquisition; Investigation;
+Methodology; Project administration; Resources; Software; Supervision; Validation;
+Visualization; Writing -- original draft; Writing -- review and editing) before
+submission. No individual contributions are asserted in this draft, because none are
+recorded in the repository.
+
+\section*{Declaration of competing interest}
+AUTHOR TO CONFIRM: the authors must confirm whether any author has a competing
+financial or non-financial interest relevant to this work, or replace this placeholder
+with a declaration of no competing interests. No competing interest is asserted here on
+their behalf.
+
+\section*{Funding}
+AUTHOR TO CONFIRM: no funding information is asserted in this draft. The authors must
+state the source of financial support, or that the work received no specific funding,
+before submission.
+
+\section*{Ethics statement}
+This study is a secondary analysis of the public, de-identified Derm7pt and PH$^{2}$
+research releases. No new human-subject data were collected, no participants were
+contacted, and no clinical images beyond the public releases were used. AUTHOR TO
+CONFIRM: any institutional ethics determination required by your institution for this
+analysis. No ethics approval is claimed in this draft.
+
+\section*{Data and code availability}
+All Cycle-2 code, the preregistration, configurations, seeds, and result artifacts are
+publicly available in the project repository at
+\url{https://github.com/aminul01-g/concept-cbm-guidelines} (experiments under
+\texttt{experiments/cycle2\_*/}; shared protocol in
+\texttt{experiments/cycle2\_common.py}; tests in \texttt{tests/}). Derm7pt and
+PH$^{2}$ images remain under their original research terms and are not redistributed;
+ResNet-50 and CLIP feature caches can be regenerated from the public releases.
+DermLIP features are research-use-only and are excluded from redistribution (see the
+repository \texttt{NOTICE.md}). The 534- and 609-case pool manifests are tracked in
+\texttt{data/manifests/}.
+
+\section*{Acknowledgements}
+The authors thank the Derm7pt and PH$^{2}$ dataset creators for public research
+releases. No clinical data were collected for this study.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

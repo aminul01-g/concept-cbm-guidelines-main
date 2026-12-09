@@ -1,0 +1,368 @@
+{
+ "experiment": "cycle2 E1 cross-fitted vs legacy label head",
+ "preregistration": "research_audit/CYCLE2_PREREGISTRATION.md (E1)",
+ "config": {
+  "C_BB": 0.01,
+  "C_concept": 0.01,
+  "C_label": 1.0,
+  "C_oracle": 1.0,
+  "n_pca": 128,
+  "n_repeats": 10,
+  "n_splits": 5,
+  "inner_splits": 5,
+  "inner_seed": "910000 + 100*repeat + fold",
+  "blocks": [
+   [
+    "r50",
+    "random"
+   ],
+   [
+    "r50",
+    "grouped"
+   ],
+   [
+    "clip",
+    "random"
+   ],
+   [
+    "clip",
+    "grouped"
+   ],
+   [
+    "dermlip",
+    "grouped"
+   ]
+  ],
+  "dermlip_role": "sensitivity only (research-use-only licence)"
+ },
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1"
+ },
+ "contrasts_repeat_level": {
+  "r50 random xfit-legacy CBM3-S-3lvl": {
+   "mean_diff": -0.002241785060576984,
+   "sd": 0.004044162655111179,
+   "ci95_low": -0.005134804744779425,
+   "ci95_high": 0.0006512346236254574,
+   "wilcoxon_p": 0.16015625,
+   "n_repeats": 10
+  },
+  "r50 random xfit-legacy CBM3-L-3lvl": {
+   "mean_diff": 0.0006798570556959427,
+   "sd": 0.009457135474263119,
+   "ci95_low": -0.0060853701165183354,
+   "ci95_high": 0.0074450842279102205,
+   "wilcoxon_p": 0.921875,
+   "n_repeats": 10
+  },
+  "r50 random xfit-legacy CBM3-S-bin": {
+   "mean_diff": -0.0015845899067375656,
+   "sd": 0.0038959593831220736,
+   "ci95_low": -0.004371591356835152,
+   "ci95_high": 0.0012024115433600206,
+   "wilcoxon_p": 0.322265625,
+   "n_repeats": 10
+  },
+  "r50 random xfit-legacy CBM3-L-bin": {
+   "mean_diff": -0.0012429181556698476,
+   "sd": 0.012099272584826579,
+   "ci95_low": -0.009898216356447076,
+   "ci95_high": 0.007412380045107381,
+   "wilcoxon_p": 0.921875,
+   "n_repeats": 10
+  },
+  "r50 random xfit CBM3-S-3lvl-BB": {
+   "mean_diff": -0.00929835265405734,
+   "sd": 0.007192979233172094,
+   "ci95_low": -0.014443900023010573,
+   "ci95_high": -0.004152805285104108,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "r50 random xfit CBM3-L-3lvl-BB": {
+   "mean_diff": -0.05412533774949887,
+   "sd": 0.013377195967060752,
+   "ci95_low": -0.0636948072670587,
+   "ci95_high": -0.044555868231939036,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 random legacy CBM3-S-3lvl-BB": {
+   "mean_diff": -0.007056567593480357,
+   "sd": 0.004781870266346083,
+   "ci95_low": -0.010477311511966809,
+   "ci95_high": -0.003635823674993905,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "r50 random legacy CBM3-L-3lvl-BB": {
+   "mean_diff": -0.054805194805194815,
+   "sd": 0.011326924261113324,
+   "ci95_low": -0.0629079882987889,
+   "ci95_high": -0.04670240131160073,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit-legacy CBM3-S-3lvl": {
+   "mean_diff": -0.0012742961736250003,
+   "sd": 0.009261237647140149,
+   "ci95_low": -0.007899386482342216,
+   "ci95_high": 0.005350794135092215,
+   "wilcoxon_p": 0.845703125,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit-legacy CBM3-L-3lvl": {
+   "mean_diff": -0.009898021441645666,
+   "sd": 0.01268160726318092,
+   "ci95_low": -0.01896989677616988,
+   "ci95_high": -0.0008261461071214539,
+   "wilcoxon_p": 0.048828125,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit-legacy CBM3-S-bin": {
+   "mean_diff": -0.0024788634184607417,
+   "sd": 0.004817956988627029,
+   "ci95_low": -0.005925422222944714,
+   "ci95_high": 0.0009676953860232305,
+   "wilcoxon_p": 0.193359375,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit-legacy CBM3-L-bin": {
+   "mean_diff": -0.014505360411400669,
+   "sd": 0.011610120969751413,
+   "ci95_low": -0.022810740626267173,
+   "ci95_high": -0.0061999801965341664,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit CBM3-S-3lvl-BB": {
+   "mean_diff": -0.005594003312124085,
+   "sd": 0.00878896294529247,
+   "ci95_low": -0.011881248651359326,
+   "ci95_high": 0.0006932420271111555,
+   "wilcoxon_p": 0.083984375,
+   "n_repeats": 10
+  },
+  "r50 grouped xfit CBM3-L-3lvl-BB": {
+   "mean_diff": -0.05433016647781752,
+   "sd": 0.016397261373015223,
+   "ci95_low": -0.06606006064000998,
+   "ci95_high": -0.04260027231562506,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "r50 grouped legacy CBM3-S-3lvl-BB": {
+   "mean_diff": -0.0043197071384990845,
+   "sd": 0.006983198365769467,
+   "ci95_low": -0.009315186315215333,
+   "ci95_high": 0.0006757720382171636,
+   "wilcoxon_p": 0.037109375,
+   "n_repeats": 10
+  },
+  "r50 grouped legacy CBM3-L-3lvl-BB": {
+   "mean_diff": -0.044432145036171856,
+   "sd": 0.014945509953949596,
+   "ci95_low": -0.055123518794983006,
+   "ci95_high": -0.03374077127736071,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip random xfit-legacy CBM3-S-3lvl": {
+   "mean_diff": -0.003904820012202548,
+   "sd": 0.0027330271206855044,
+   "ci95_low": -0.005859909837190045,
+   "ci95_high": -0.001949730187215051,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip random xfit-legacy CBM3-L-3lvl": {
+   "mean_diff": -0.0019611261221999634,
+   "sd": 0.010294222249765523,
+   "ci95_low": -0.009325169100166602,
+   "ci95_high": 0.005402916855766676,
+   "wilcoxon_p": 0.556640625,
+   "n_repeats": 10
+  },
+  "clip random xfit-legacy CBM3-S-bin": {
+   "mean_diff": -0.0025991458206223506,
+   "sd": 0.00220233256062229,
+   "ci95_low": -0.004174599627107563,
+   "ci95_high": -0.0010236920141371382,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "clip random xfit-legacy CBM3-L-bin": {
+   "mean_diff": -0.0003939684476597316,
+   "sd": 0.006791719366459595,
+   "ci95_low": -0.0052524717998713106,
+   "ci95_high": 0.004464534904551847,
+   "wilcoxon_p": 0.431640625,
+   "n_repeats": 10
+  },
+  "clip random xfit CBM3-S-3lvl-BB": {
+   "mean_diff": -0.012545977512420491,
+   "sd": 0.006158972350357755,
+   "ci95_low": -0.016951840916931287,
+   "ci95_high": -0.008140114107909695,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "clip random xfit CBM3-L-3lvl-BB": {
+   "mean_diff": -0.07680467183822898,
+   "sd": 0.013386666015535148,
+   "ci95_low": -0.08638091582036485,
+   "ci95_high": -0.0672284278560931,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip random legacy CBM3-S-3lvl-BB": {
+   "mean_diff": -0.008641157500217943,
+   "sd": 0.006513955801983705,
+   "ci95_low": -0.013300960768354665,
+   "ci95_high": -0.003981354232081221,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10
+  },
+  "clip random legacy CBM3-L-3lvl-BB": {
+   "mean_diff": -0.07484354571602901,
+   "sd": 0.013355924006932052,
+   "ci95_low": -0.08439779819000724,
+   "ci95_high": -0.06528929324205078,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip grouped xfit-legacy CBM3-S-3lvl": {
+   "mean_diff": -0.0024422557308463656,
+   "sd": 0.004890316475102021,
+   "ci95_low": -0.0059405773936927146,
+   "ci95_high": 0.001056065931999983,
+   "wilcoxon_p": 0.193359375,
+   "n_repeats": 10
+  },
+  "clip grouped xfit-legacy CBM3-L-3lvl": {
+   "mean_diff": -0.006596356663470781,
+   "sd": 0.011101302064475694,
+   "ci95_low": -0.014537749760559866,
+   "ci95_high": 0.0013450364336183036,
+   "wilcoxon_p": 0.064453125,
+   "n_repeats": 10
+  },
+  "clip grouped xfit-legacy CBM3-S-bin": {
+   "mean_diff": -0.0022853656410703137,
+   "sd": 0.0032587287876265953,
+   "ci95_low": -0.00461651978398441,
+   "ci95_high": 4.578850184378241e-05,
+   "wilcoxon_p": 0.037109375,
+   "n_repeats": 10
+  },
+  "clip grouped xfit-legacy CBM3-L-bin": {
+   "mean_diff": 0.0037618757081844256,
+   "sd": 0.010677196920683855,
+   "ci95_low": -0.0038761308454354857,
+   "ci95_high": 0.011399882261804337,
+   "wilcoxon_p": 0.322265625,
+   "n_repeats": 10
+  },
+  "clip grouped xfit CBM3-S-3lvl-BB": {
+   "mean_diff": -0.004272640111566283,
+   "sd": 0.005950437129001948,
+   "ci95_low": -0.008529326405342081,
+   "ci95_high": -1.5953817790485478e-05,
+   "wilcoxon_p": 0.01953125,
+   "n_repeats": 10
+  },
+  "clip grouped xfit CBM3-L-3lvl-BB": {
+   "mean_diff": -0.07172840582236553,
+   "sd": 0.023394932111246013,
+   "ci95_low": -0.08846413207286023,
+   "ci95_high": -0.05499267957187083,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "clip grouped legacy CBM3-S-3lvl-BB": {
+   "mean_diff": -0.0018303843807199183,
+   "sd": 0.0051970536091732085,
+   "ci95_low": -0.005548132570741741,
+   "ci95_high": 0.0018873638093019041,
+   "wilcoxon_p": 0.322265625,
+   "n_repeats": 10
+  },
+  "clip grouped legacy CBM3-L-3lvl-BB": {
+   "mean_diff": -0.06513204915889474,
+   "sd": 0.016017671582843517,
+   "ci95_low": -0.07659040114325191,
+   "ci95_high": -0.053673697174537564,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit-legacy CBM3-S-3lvl": {
+   "mean_diff": -0.0019524100061012795,
+   "sd": 0.0026410071495035466,
+   "ci95_low": -0.0038416727092165414,
+   "ci95_high": -6.314730298601795e-05,
+   "wilcoxon_p": 0.064453125,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit-legacy CBM3-L-3lvl": {
+   "mean_diff": -0.0022783927481913714,
+   "sd": 0.010886149632007385,
+   "ci95_low": -0.010065875066877863,
+   "ci95_high": 0.005509089570495121,
+   "wilcoxon_p": 0.4921875,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit-legacy CBM3-S-bin": {
+   "mean_diff": -0.001856532729015914,
+   "sd": 0.0009708725706302087,
+   "ci95_low": -0.0025510531272337255,
+   "ci95_high": -0.0011620123307981023,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit-legacy CBM3-L-bin": {
+   "mean_diff": -0.00400069728928788,
+   "sd": 0.005388645132883401,
+   "ci95_low": -0.007855501798921232,
+   "ci95_high": -0.00014589277965452877,
+   "wilcoxon_p": 0.01953125,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit CBM3-S-3lvl-BB": {
+   "mean_diff": 0.0049472674976030915,
+   "sd": 0.0037200000480895057,
+   "ci95_low": 0.002286139772991059,
+   "ci95_high": 0.0076083952222151235,
+   "wilcoxon_p": 0.00390625,
+   "n_repeats": 10
+  },
+  "dermlip grouped xfit CBM3-L-3lvl-BB": {
+   "mean_diff": -0.04140503791510499,
+   "sd": 0.011084238536806476,
+   "ci95_low": -0.049334224499835676,
+   "ci95_high": -0.033475851330374305,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "dermlip grouped legacy CBM3-S-3lvl-BB": {
+   "mean_diff": 0.0068996775037043715,
+   "sd": 0.004191329611600483,
+   "ci95_low": 0.0039013809208466228,
+   "ci95_high": 0.00989797408656212,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "dermlip grouped legacy CBM3-L-3lvl-BB": {
+   "mean_diff": -0.03912664516691362,
+   "sd": 0.010426720040498856,
+   "ci95_low": -0.04658547135450721,
+   "ci95_high": -0.031667818979320035,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  }
+ },
+ "runtime_seconds_note": "sum of block runtimes; see per-block logs"
+}

@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[a4paper,left=30mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+\pagestyle{plain} % no running header on any page; page number centred in footer
+\graphicspath{{figures/}}
+\begin{document}
+\begin{titlepage}
+\centering
+\singlespacing
+\parskip=0pt
+\parindent=0pt
+\vspace*{2mm}
+\includegraphics[width=30mm]{bubt_logo.png}\par
+\vspace{3mm}
+{\large\bfseries BANGLADESH UNIVERSITY OF BUSINESS AND TECHNOLOGY\par}
+\vspace{2mm}
+{\normalsize Department of Computer Science and Engineering\par}
+\vspace{2mm}
+{\rule{\textwidth}{1.4pt}\par}
+\vspace{1.2mm}
+{\rule{\textwidth}{0.5pt}\par}
+\vfill
+{\small\bfseries RESEARCH PROJECT REPORT\par}
+\vspace{4mm}
+{\Large\bfseries GUIDELINE-CONDITIONED CONCEPT BOTTLENECK MODELS FOR DERMOSCOPIC SKIN-LESION CLASSIFICATION\par}
+\vspace{4mm}
+{\normalsize\itshape An Audited Experimental Evaluation of Folding, Encoding, Calibration, Transfer, and Agent Identifiability\par}
+\vspace{2mm}
+{\small with a Preregistered Cycle-2 Follow-Up on Cross-Fitted Training, Equivalence Testing, and Unfiltered-Pool Sensitivity\par}
+\vfill
+{\large\bfseries Authors\par}
+\vspace{3mm}
+{\large\bfseries Md Aminul Islam Bhuiyan Amin}\quad{\normalsize(ID: 20234103128)\par}
+\vspace{3mm}
+{\large\bfseries AL Imran Khan}\quad{\normalsize(ID: 20234103293)\par}
+\vspace{3mm}
+{\large\bfseries Parvez Hasan Sharif}\quad{\normalsize(ID: 20234103228)\par}
+\vfill
+{\rule{0.62\textwidth}{0.7pt}\par}
+\vspace{2mm}
+{\small
+\begin{tabular}{@{}rl@{}}
+\textbf{Supervisor:} & Ashifur Rahman (ASR)\\
+ & Lecturer, Department of Computer Science and Engineering\\
+ & Specialization: Deep Learning, Computer Vision, Data Mining,\\
+ & and Medical Image Processing\\[3mm]
+\textbf{Degree Programme:} & Bachelor of Science in Computer Science and Engineering\\[3mm]
+\textbf{Submission Date:} & December 2026
+\end{tabular}}\par
+\vspace*{3mm}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Document and Formatting Note}
+This report uses a conventional A4, 12-point, one-column university-report layout with 1.5 line spacing. The supplied six-page PDF is an IEEE conference paper used as an academic presentation reference; it does not specify the institution's complete project-report rules. A separate official formatting guideline and Overleaf template were not present in the supplied materials. Accordingly, this source project is a clean, compilable substitute template and must be reconciled with the department's official requirements before submission. Degree and submission metadata should be confirmed.
+\chapter*{Abstract}
+\input{chapters/abstract}
+\chapter*{Keywords}
+Concept Bottleneck Models; Explainable Artificial Intelligence; Dermoscopy; Skin Lesion Classification; Seven-Point Checklist; Calibration; Grouped Cross-Validation; Large Language Models.
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/references_note}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+\input{chapters/chapter6}
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+\appendix
+\input{chapters/appendix}
+\end{document}

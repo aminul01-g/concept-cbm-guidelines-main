@@ -1,0 +1,69 @@
+\chapter{Introduction}
+\section{Background}
+Deep neural networks can achieve strong image-classification performance, but their internal representations are difficult to inspect. In high-stakes settings, predictive performance alone does not explain which clinically meaningful observations support a decision. Concept-based models address this problem by representing an input through named intermediate variables before predicting the target. A concept bottleneck model (CBM) has the form
+\[
+x \longrightarrow \hat{\mathbf c} \longrightarrow \hat y,
+\]
+where \(x\) is an input image or its representation, \(\hat{\mathbf c}\) is a vector of predicted concepts, and \(\hat y\) is the final class prediction. The concept interface can be inspected and, in principle, corrected by a human. The foundational CBM formulation demonstrated this approach on medical and bird-classification tasks~\citep{koh2020cbm}.
+
+Dermoscopy provides a relevant setting because dermatologists use visual structures such as pigment networks, streaks, dots and globules, regression structures, blue-whitish veil, and vascular patterns when evaluating pigmented lesions. The seven-point checklist formalizes a weighted set of dermoscopic criteria for lesion assessment~\citep{argenziano1998sevenpoint}. The Derm7pt dataset was introduced with multimodal lesion images, metadata, and criterion annotations, and has since been used for joint checklist and diagnosis prediction~\citep{kawahara2019derm7pt}. These prior works establish the dataset and checklist as existing resources; neither is a contribution of the present project.
+
+\section{Research Motivation}
+A CBM may appear interpretable because its prediction is mediated by named concepts, but this property does not guarantee that the concepts are accurately predicted, that the bottleneck contains no unintended information, or that the final probabilities are calibrated. The literature has identified information leakage in soft concept representations and challenges in concept intervention and faithfulness~\citep{havasi2022leakage,zarlenga2022cem}. In addition, evaluation results can depend on how correlated observations are partitioned between training and testing. Medical-imaging research has repeatedly documented the risks of data-source confounding and non-independent splits~\citep{roberts2021pitfalls}.
+
+The project therefore examines CBM performance as a measurement problem. It asks which conclusions survive alternative encodings, random and diagnosis-prefix-grouped folds, calibration analysis, and a limited cross-dataset evaluation. A separate agent experiment tests whether a guideline prompt changes the concept bank selected by a small language model, while distinguishing a change in bank composition from a demonstrated improvement in downstream prediction.
+
+Three further measurement choices proved decisive and are examined in a preregistered Cycle-2 follow-up. First, the sequential training convention fits the label head on in-sample concept predictions for the same training cases; stacked generalization theory instead requires out-of-fold (cross-fitted) concept predictions for meta-learner training~\citep{wolpert1992stack}. Second, ``no significant difference'' is not an equivalence test: a margin must be preregistered and the interval judged against it~\citep{schuirmann1987tost,lakens2017equiv,piaggio2006consort}. Third, the asymmetric inconsistency filter that constructed the 534-case pool deletes only benign label-contradicting cases; recent rough-set analysis of Derm7pt~\citep{napoles2026rough} shows such filtering caps and reshapes hard-CBM performance, so its consequences for equivalence claims must be measured rather than assumed.
+
+\section{Problem Statement}
+The central problem is whether a concept-mediated classifier based on a small set of dermoscopic concepts can retain useful discrimination relative to a black-box classifier using the same frozen visual representation, and whether apparent performance parity is stable under changes in the evaluation protocol. A second problem concerns the identifiability of guideline-conditioned concept-bank effects: a causal comparison is not estimable when experimental arms converge to the same bank, and a prompt-driven bank difference does not by itself establish a predictive benefit.
+
+\section{Research Gap}
+Prior work has established CBMs, concept embeddings, language-model-generated concepts, post-hoc CBMs, label-free CBMs, and agent-based concept-bank adjustment~\citep{koh2020cbm,havasi2022leakage,zarlenga2022cem,yang2023labo,oikarinen2023lfcbm,yuksekgonul2023posthoc,mahinpei2021pitfalls,xu2024energy,srivastava2024vlg,bhalla2024splice,steinmann2024cb2m,barbiero2024relational,jiang2025agentcbm,feng2025bayesian,patricio2025skin}. Recent work also proposes vision-language grounding, memory-based interventions, energy-based joint modelling, relational CBMs, and Bayesian concept search~\citep{srivastava2024vlg,bhalla2024splice,steinmann2024cb2m,barbiero2024relational,jiang2025agentcbm,feng2025bayesian,patricio2025skin,tapli2026cbmsuite,wang2026survey}. The defensible gap in this project is narrower: a controlled measurement of how the Derm7pt CBM comparison changes with diagnosis-prefix grouping, concept encoding, label-head training convention (in-sample versus cross-fitted), the choice of repeated-CV estimand, an explicit equivalence margin, and filtered-versus-unfiltered pool construction, accompanied by explicit audit of concept-bank identifiability and provenance. This is not a claim that grouped validation, cross-fitting, equivalence testing, CBMs, or LLM concept generation are new methods.
+
+\section{Research Aim and Objectives}
+The aim is to evaluate the reliability and limitations of concept-mediated classification on Derm7pt under the archived protocols.
+
+The specific objectives are:
+\begin{enumerate}
+\item Compare black-box, soft-CBM, hard-CBM, and true-concept reference performance using frozen visual features.
+\item Quantify sensitivity to random versus diagnosis-prefix-grouped repeated five-fold validation.
+\item Compare three-level and binary concept encodings without extrapolating an accuracy ceiling to AUROC.
+\item Evaluate cross-dataset transfer between Derm7pt and PH\textsuperscript{2}, with uncertainty and sample-size caveats.
+\item Audit probability calibration, guideline-prompt bank selection, prefix-debiased learning, and synthetic concept-label noise.
+\item Identify what the experiments establish, what remains inconclusive, and what cannot be inferred from the available data.
+\item (Cycle 2) Re-estimate the mediation cost with cross-fitted label-head training, paired against the legacy in-sample protocol on identical folds.
+\item (Cycle 2) Test soft-CBM equivalence against preregistered AUROC margins (0.05/0.03/0.02), dissect the folding effect with leave-one-prefix-out and a permutation null, quantify the filtered-pool effect on the reconstructed unfiltered pool, decompose per-concept value, and re-audit calibration under cross-fitting.
+\end{enumerate}
+
+\section{Research Questions}
+\begin{description}
+\item[RQ1:] Under the Session-30 protocol, how do soft and hard three-concept bottlenecks compare with a black-box classifier across random and prefix-grouped folds?
+\item[RQ2:] Does a guideline-conditioned prompt change the concept bank selected by a small language model, and is a downstream AUROC advantage detectable?
+\item[RQ3:] How do black-box and concept-mediated models transfer between Derm7pt and PH\textsuperscript{2}?
+\item[RQ4:] How do calibration, concept encoding, prefix debiasing, and synthetic concept-label noise affect the interpretation of model performance?
+\item[RQ5 (Cycle 2):] At what preregistered margin, if any, is the cross-fitted soft bottleneck equivalent to the black box, and does the answer depend on the estimand?
+\item[RQ6 (Cycle 2):] How much do label-dependent pool filtering and diagnosis-coded grouping move the measured mediation gap?
+\end{description}
+
+\section{Hypotheses and Adjudication}
+The original small-split non-inferiority hypothesis used a margin of 0.02 on a primary test of \(n=80\). The project audit (notebook \S8; estimate 0.0636, recorded in audit prose rather than a \texttt{results*.json} artifact) records a measured tolerance/noise floor of approximately 0.064, larger than the proposed margin. The original confirmatory non-inferiority claim is therefore not testable on that split. Later repeated-CV analyses are reported as separate protocol-specific estimates; they do not retroactively validate the original hypothesis.
+
+Cycle-2 hypotheses were preregistered before execution (\texttt{research\_audit/CYCLE2\_PREREGISTRATION.md}): cross-fitted soft-CBM AUROC was hypothesised to be at least the legacy value (in-sample concept probabilities were expected to bias the label head); equivalence was to be claimed only under the preregistered TOST criterion at margins 0.05/0.03/0.02. Both were tested as stated (Chapter~4): the first hypothesis was not supported in direction (cross-fitting lowered AUROC slightly), and equivalence was established at 0.03 in the pooled estimand but not at 0.02. No hypothesis was revised after observing results.
+
+The original guideline-conditioning comparison was unidentifiable when the prospective arms converged to the same bank and the C2 bank was empty. A later, separate Session-33 experiment generated divergent banks in 9 of 9 valid pairs, making bank-choice divergence observable for one Qwen2.5-3B model and one prompt pair. Its downstream difference was \(-0.016\) AUROC with an archived interval spanning zero; the draws also mode-collapsed. Thus the follow-up does not demonstrate a guideline-conditioned performance advantage and does not generalize to other agent scales.
+
+\section{Research Contributions}
+The evidence supports a bounded set of measurement contributions:
+\begin{itemize}
+\item A paired random-versus-prefix-grouped evaluation showing that the black-box AUROC changes by approximately 0.013--0.026 depending on encoder, with an explicit warning that the prefix variable is diagnosis-coded and folds are partly class-disjoint.
+\item A comparison of soft and hard bottlenecks showing pooled-OOF soft-minus-black-box point differences of $-0.0036$ (ResNet-50) and $+0.0071$ (DermLIP) under Session-30 (no preregistered margin was set in that protocol, so this is a point-estimate description, not an equivalence finding), while hard bottlenecks trail under the specific Session-30 fitting protocol.
+\item An empirical encoding comparison showing a negligible AUROC difference between three-level and binary oracle concepts, rather than assuming that a profile-lookup accuracy ceiling must also constrain AUROC.
+\item A limited cross-cohort, calibration, agent-bank, debiasing, and annotation-noise evidence record, with caveats attached to each analysis.
+\item (Cycle 2) A paired cross-fitted-versus-legacy mediation-cost estimate on Derm7pt (presented as a measurement contribution; no systematic-review novelty claim is made), with an explicit margin-tested equivalence verdict and a calibration audit showing that cross-fitting rotates calibration slopes across 1.0.
+\item (Cycle 2) A quantified filtered-pool effect from exact reconstruction of the 609-case unfiltered pool, and a folding mechanism test (leave-one-prefix-out; permuted-prefix folds behave like random folds, consistent with prefix identity carrying the grouping effect (descriptive; 3 permutations, ResNet-50 only)).
+\end{itemize}
+No new CBM architecture, dataset, concept-generation algorithm, clinical validation, or proven guideline-conditioned performance gain is claimed.
+
+\section{Scope and Report Organization}
+The study concerns binary melanoma-versus-non-melanoma classification from frozen features and concept labels. It does not evaluate end-to-end image training, clinical deployment, prospective patient outcomes, or dermatologist decision support. Chapter 2 reviews the relevant literature; Chapter 3 describes the data and implemented protocols; Chapter 4 reports results; Chapter 5 discusses interpretation, limitations, and future work; and Chapter 6 concludes.

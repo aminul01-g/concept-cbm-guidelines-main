@@ -1,0 +1,141 @@
+{
+ "experiment": "cycle2 E4 folding dissection",
+ "preregistration": "research_audit/CYCLE2_PREREGISTRATION.md (E4)",
+ "fold_census": {
+  "random": {
+   "fold_prevalence_min": 0.27358490566037735,
+   "fold_prevalence_max": 0.2803738317757009,
+   "fold_prevalence_mean": 0.27901604655263623,
+   "fold_size_min": 106,
+   "fold_size_max": 107,
+   "n_folds": 50,
+   "single_class_test_folds": 0
+  },
+  "grouped": {
+   "fold_prevalence_min": 0.22018348623853212,
+   "fold_prevalence_max": 0.3508771929824561,
+   "fold_prevalence_mean": 0.27965172125680715,
+   "fold_size_min": 93,
+   "fold_size_max": 132,
+   "n_folds": 50,
+   "single_class_test_folds": 0
+  }
+ },
+ "prefix_census_summary": {
+  "n_prefixes": 33,
+  "n_single_class_prefixes": 9,
+  "single_class_prefixes": [
+   "A2L",
+   "A3L",
+   "ADL",
+   "GBL",
+   "GDL",
+   "NAL",
+   "NCL",
+   "NDL",
+   "NEL"
+  ]
+ },
+ "lopo": {
+  "r50": {
+   "pooled_auroc": {
+    "BB": 0.7659025538220168,
+    "legacy_CBM3-S-3lvl": 0.7619280048810251,
+    "legacy_CBM3-L-3lvl": 0.6994334524535868,
+    "xfit_CBM3-S-3lvl": 0.7575002179029025,
+    "xfit_CBM3-L-3lvl": 0.6968883465527761,
+    "OR7-3lvl": 0.9568988058920945,
+    "legacy_CBM3-S-bin": 0.7651529678375316,
+    "legacy_CBM3-L-bin": 0.6483918765797961,
+    "xfit_CBM3-S-bin": 0.7586507452279265,
+    "xfit_CBM3-L-bin": 0.6532729015950494,
+    "OR7-bin": 0.9589993898718732
+   }
+  },
+  "clip": {
+   "pooled_auroc": {
+    "BB": 0.8213021877451407,
+    "legacy_CBM3-S-3lvl": 0.817275342107557,
+    "legacy_CBM3-L-3lvl": 0.7496557134141026,
+    "xfit_CBM3-S-3lvl": 0.8114529765536476,
+    "xfit_CBM3-L-3lvl": 0.726889218164386,
+    "OR7-3lvl": 0.9568988058920945,
+    "legacy_CBM3-S-bin": 0.813666870042709,
+    "legacy_CBM3-L-bin": 0.6744181992504141,
+    "xfit_CBM3-S-bin": 0.8102501525320317,
+    "xfit_CBM3-L-bin": 0.6855922600889044,
+    "OR7-bin": 0.9589993898718732
+   }
+  }
+ },
+ "permutation_null_r50_xfit": {
+  "perm0_seed555001": {
+   "pooled_auroc": {
+    "BB": 0.7949446526627735,
+    "xfit_CBM3-S-3lvl": 0.7948574915017866,
+    "xfit_CBM3-L-3lvl": 0.7791074697114966,
+    "OR7-3lvl": 0.9582149394229932,
+    "xfit_CBM3-S-bin": 0.7980475899938988,
+    "xfit_CBM3-L-bin": 0.7500217902902466,
+    "OR7-bin": 0.9605334263052383
+   },
+   "mean_repeat_auroc": {
+    "BB": 0.7885295912141551,
+    "xfit_CBM3-S-3lvl": 0.7848095528632442,
+    "xfit_CBM3-L-3lvl": 0.740536912751678,
+    "OR7-3lvl": 0.9573415845899067,
+    "xfit_CBM3-S-bin": 0.7912176414189837,
+    "xfit_CBM3-L-bin": 0.7175821493942299,
+    "OR7-bin": 0.9606066416804673
+   }
+  },
+  "perm1_seed555002": {
+   "pooled_auroc": {
+    "BB": 0.7973328684738081,
+    "xfit_CBM3-S-3lvl": 0.7920509021180162,
+    "xfit_CBM3-L-3lvl": 0.77418286411575,
+    "OR7-3lvl": 0.9572300183038439,
+    "xfit_CBM3-S-bin": 0.7889828292512856,
+    "xfit_CBM3-L-bin": 0.7462302797873267,
+    "OR7-bin": 0.9600801882681076
+   },
+   "mean_repeat_auroc": {
+    "BB": 0.7908271594177634,
+    "xfit_CBM3-S-3lvl": 0.7826688747494117,
+    "xfit_CBM3-L-3lvl": 0.7362764752026496,
+    "OR7-3lvl": 0.9567262267933409,
+    "xfit_CBM3-S-bin": 0.7822923385339493,
+    "xfit_CBM3-L-bin": 0.7176658241087772,
+    "OR7-bin": 0.958098143467271
+   }
+  },
+  "perm2_seed555003": {
+   "pooled_auroc": {
+    "BB": 0.7982393445480693,
+    "xfit_CBM3-S-3lvl": 0.7907609169354137,
+    "xfit_CBM3-L-3lvl": 0.7792469275690752,
+    "OR7-3lvl": 0.9567419158023185,
+    "xfit_CBM3-S-bin": 0.7947703303408002,
+    "xfit_CBM3-L-bin": 0.769066503965833,
+    "OR7-bin": 0.9590691188006624
+   },
+   "mean_repeat_auroc": {
+    "BB": 0.7915732589558094,
+    "xfit_CBM3-S-3lvl": 0.780026148348296,
+    "xfit_CBM3-L-3lvl": 0.734712803974549,
+    "OR7-3lvl": 0.9560969232110171,
+    "xfit_CBM3-S-bin": 0.7859635666347075,
+    "xfit_CBM3-L-bin": 0.7263488189662688,
+    "OR7-bin": 0.9589662686306981
+   }
+  }
+ },
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1"
+ },
+ "runtime_seconds_total": 51.4
+}

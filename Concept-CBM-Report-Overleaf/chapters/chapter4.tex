@@ -1,0 +1,190 @@
+\chapter{Results}
+\section{Dataset Audit}
+The 534-case analysis pool contains 149 melanoma cases (27.9\%). The primary project split contains 374 training cases, 80 validation cases, and 80 primary-test cases. The primary-test subset contains 23 melanoma cases. The 75-case inconsistency filter removed only non-melanoma cases, raising the melanoma prevalence from 24.5\% in the 609-case pre-filter pool to 27.9\% after filtering. The filter therefore introduces label-dependent selection. The 3-level concept representation contains 179 distinct concept profiles; 13 profiles are mixed across the two diagnosis classes, covering 43 cases. A profile-lookup classifier has a 97.38\% accuracy ceiling under this encoding. This is an accuracy quantity and must not be assumed to impose the same ceiling on AUROC.
+
+The published seven-point rule was recomputed from the raw checklist values. It achieved AUROC 0.9443 on the 80-case reporting split (95\% bootstrap interval [0.8926, 0.9842]) and 0.9533 on the filtered 534-case pool ([0.9356, 0.9689]; these seven-point-rule intervals are recomputed live in notebook \S1 from the raw checklist values and are not archived in any \texttt{results*.json}). The 80-case split was used repeatedly during earlier debugging and is not a pristine holdout. The rule is also a pre-existing clinical scoring rule, not a learned model or new contribution.
+
+\section{Session-30: Fold Scheme and Concept Encoding}
+Table~\ref{tab:s30} reports mean AUROC by encoder, fold scheme, and condition (Figure~\ref{fig:grouped}). The main result is that the soft bottleneck is close to the black-box comparator in the archived pooled-OOF contrasts, while the hard bottleneck trails under both fold schemes. For the ResNet-50 grouped condition, the mean AUROCs are 0.7673 (BB), 0.7630 (soft CBM), 0.7229 (hard CBM), and 0.9572 (OR7). For DermLIP, the corresponding values are 0.8752, 0.8821, 0.8361, and 0.9572. DermLIP is research-use-only and row alignment is assumed, so these values are sensitivity evidence rather than the primary reproducible line.
+
+\begin{table}[H]\centering
+\caption{Session-30 v2 per-repeat mean AUROC (3-level encoding) by encoder and fold scheme.}\label{tab:s30}
+\begin{tabular}{llrrrr}
+\toprule
+Encoder & Folds & BB & Soft (3lvl) & Hard (3lvl) & OR7\\
+\midrule
+ResNet-50 & Random & 0.7937 & 0.7866 & 0.7389 & 0.9571\\
+ResNet-50 & Grouped & 0.7673 & 0.7630 & 0.7229 & 0.9572\\
+DermLIP & Random & 0.8881 & 0.8895 & 0.8395 & 0.9571\\
+DermLIP & Grouped & 0.8752 & 0.8821 & 0.8361 & 0.9572\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The black-box random-minus-grouped difference is approximately +0.026 for ResNet-50 and +0.013 for DermLIP, with repeat-level intervals excluding zero. Because prefixes are diagnosis-coded and some groups are single-class, this cannot be interpreted as a pure leakage effect. The hard-CBM minus BB difference under grouped folds is -0.0444 for ResNet-50 and -0.0391 for DermLIP at the per-repeat estimand. Under random folds it is approximately -0.0548 and -0.0486, respectively. These hard-CBM results are specific to the Session-30 protocol and are not universal properties of hard CBMs.
+
+For the soft CBM, the grouped pooled-OOF difference is -0.0036 for ResNet-50 (95\% interval [-0.0292, +0.0217]) and +0.0071 for DermLIP ([-0.0098, +0.0242]). These intervals include zero and lie within a descriptive \(\pm0.05\) margin (point estimates and intervals recomputed from \texttt{oof\_predictions\_v2.npz} in notebook \S2 and archived 2026-12-09 as \texttt{experiments/prefix\_grouped\_cv\_encoding/pooled\_soft\_bootstrap\_audit.json}). The strongest defensible statement is that the results are consistent with a 0.05-margin equivalence interpretation for the repeat-averaged predictor under this protocol; exact parity and population-level equivalence are not established. Cycle 2 (Section~\ref{sec:equiv}) replaces this descriptive statement with a preregistered margin test under cross-fitted training.
+
+The three-level versus binary oracle AUROC difference is approximately -0.0022 in the grouped per-repeat comparison. This refutes the assumption that a 3-level profile-lookup accuracy ceiling necessarily creates a corresponding AUROC penalty.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{fig_grouped_results.png}
+\caption{Grouped-fold AUROC means for the ResNet-50 and DermLIP conditions.}\label{fig:grouped}
+\end{figure}
+
+\section{Cross-Dataset Transfer}
+Table~\ref{tab:transfer} summarizes ResNet-50 transfer (Figure~\ref{fig:transfer}). When training on Derm7pt and testing on PH\textsuperscript{2}, the black-box AUROC is 0.8081 and the soft-CBM AUROC is 0.8100; their difference is +0.0008 with a 95\% interval [-0.0464, +0.0413], which is inconclusive. The hard-CBM difference is -0.0693 [-0.1404, -0.0041]. When training on PH\textsuperscript{2} and testing on Derm7pt, the black-box AUROC is 0.6655 and the soft-CBM AUROC is 0.7297; the difference is +0.0643 [0.0292, 0.1014]. This direction is affected by the much smaller PH\textsuperscript{2} training cohort and domain shift. The checklist-rule point estimates are highest in both directions, but they use true concept values and are not deployable image models.
+
+\begin{table}[H]\centering
+\caption{ResNet-50 cross-dataset AUROC and selected soft-CBM contrasts.}\label{tab:transfer}
+\begin{tabular}{lrrrr}
+\toprule
+Direction & BB & Soft CBM & Hard CBM & Soft--BB (95\% CI)\\
+\midrule
+Derm7pt$\rightarrow$PH\textsuperscript{2} & 0.8081 & 0.8100 & 0.7389 & +0.0008 [-0.0464, 0.0413]\\
+PH\textsuperscript{2}$\rightarrow$Derm7pt & 0.6655 & 0.7297 & 0.6738 & +0.0643 [0.0292, 0.1014]\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{fig_transfer.png}
+\caption{Archived cross-dataset transfer AUROC results.}\label{fig:transfer}
+\end{figure}
+
+\section{Calibration}
+Calibration metrics are computed on repeat-averaged out-of-fold predictions. Under grouped folds, ResNet-50 calibration slopes are 0.625 (BB), 0.706 (hard CBM), and 0.676 (soft CBM), with ECE values of 0.065, 0.064, and 0.067. DermLIP slopes are 0.997, 0.914, and 0.962, with ECE values of 0.035, 0.032, and 0.015. The results suggest that calibration differences are associated more strongly with the encoder than with the mediation condition in this analysis. They do not establish calibration for a single fitted deployment model (Figure~\ref{fig:calibration}).
+
+\begin{table}[H]\centering
+\caption{Grouped-fold calibration metrics on repeat-averaged OOF predictions.}\label{tab:cal}
+\begin{tabular}{llrrr}
+\toprule
+Encoder & Condition & Slope & ECE & Brier\\
+\midrule
+ResNet-50 & BB & 0.625 & 0.065 & 0.164\\
+ResNet-50 & Hard CBM & 0.706 & 0.064 & 0.165\\
+ResNet-50 & Soft CBM & 0.676 & 0.067 & 0.166\\
+DermLIP & BB & 0.997 & 0.035 & 0.118\\
+DermLIP & Hard CBM & 0.914 & 0.032 & 0.121\\
+DermLIP & Soft CBM & 0.962 & 0.015 & 0.114\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\textwidth]{fig_calibration.png}
+\caption{Reliability diagram for grouped-fold repeat-averaged predictions.}\label{fig:calibration}
+\end{figure}
+
+\paragraph{Cycle-2 calibration (E6).} Under cross-fitted training the picture changes materially (Table~\ref{tab:cal2}, Figure~\ref{fig:cycle2reliab}). ResNet-50 soft-CBM slope moves from 0.68 (legacy) to 1.23 [0.97, 1.49] (cross-fitted): the label head, now trained on noisier out-of-fold concept probabilities, becomes mildly underconfident where the legacy head was overconfident, at essentially unchanged AUROC. CLIP's black box is well calibrated (slope 1.01, ECE 0.028) while its cross-fitted soft slope is 1.18 (ECE 0.042). Discrimination equivalence therefore coexists with encoder- and convention-dependent miscalibration~\citep{vancalster2019cal}.
+
+\begin{table}[H]\centering
+\caption{Cycle-2 grouped calibration on pooled OOF predictions (cross-fitted unless stated).}\label{tab:cal2}
+\begin{tabular}{llrrr}
+\toprule
+Encoder & Condition & Slope [95\% CI] & ECE & Brier\\
+\midrule
+ResNet-50 & BB & 0.63 [0.49, 0.78] & 0.065 & 0.164\\
+ResNet-50 & Soft CBM (legacy) & 0.68 [0.54, 0.82] & 0.067 & 0.166\\
+ResNet-50 & Soft CBM (xfit) & 1.23 [0.97, 1.49] & 0.054 & 0.161\\
+ResNet-50 & Hard CBM (xfit) & 1.31 [1.03, 1.60] & 0.060 & 0.167\\
+CLIP & BB & 1.01 [0.82, 1.24] & 0.028 & 0.140\\
+CLIP & Soft CBM (xfit) & 1.18 [0.98, 1.40] & 0.042 & 0.143\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Guideline-Prompted Agent Bank Experiment}
+The Qwen2.5-3B experiment logged 20 calls, of which 19 were valid. The guideline arm selected the same three major criteria in every valid draw; the unconstrained arm produced four distinct banks. Nine of nine valid pairs had non-zero Jaccard distance (Figure~\ref{fig:agent}). This demonstrates that the prompt changes bank choice in this one setup, but the result is close to prompt compliance because the guideline prompt explicitly names the major criteria.
+
+The archived downstream guideline-minus-unconstrained AUROC difference is -0.0159 with a reported 95\% interval [-0.0663, +0.0346], which includes zero. Since the guideline arm has one distinct bank and the unconstrained arm has only four distinct banks (three distinct downstream AUROC values), the interval treating nine pairs as independent is optimistic. The effective sample size is much smaller. No general claim that guideline conditioning improves downstream prediction is supported.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{fig_agent_banks.png}
+\caption{Distinct valid concept banks observed in the guideline and unconstrained arms.}\label{fig:agent}
+\end{figure}
+
+\section{Prefix-Debiased CBM}
+The prefix-debiased soft CBM achieved mean grouped AUROC 0.7550, compared with 0.7630 for the standard soft CBM and 0.7673 for the black-box comparator. The PD-CBM minus standard soft-CBM difference is -0.0080 (95\% interval [-0.0108, -0.0052]) across ten repeats; all ten repeat differences are negative. The intervention therefore did not improve performance under this protocol.
+
+The amended official-test evaluation contains 393 aligned cases after filtering two cases to reconcile a 395-versus-393 row mismatch. Standard soft-CBM minus black-box AUROC is -0.0019 with interval [-0.0334, +0.0310]. This is inconclusive, not proof of parity. The official test set had been used repeatedly in earlier debugging, and two lesion stems overlap the analysis pool, so it is not treated as a pristine external holdout.
+
+\section{Concept-Label-Noise Sensitivity}
+Table~\ref{tab:noise} reports the single-split synthetic-noise experiment (Figure~\ref{fig:noise}). At 20\% uniform concept-label corruption, the soft-CBM training-noise AUROC decreases from 0.7812 to 0.7366 (difference -0.0446), while the oracle test-noise AUROC decreases from 0.9411 to 0.8200 (difference -0.1211). There is one grouped split, one noise seed per rate, and no confidence intervals. Uniform corruption does not model real dermatologist disagreement.
+
+\begin{table}[H]\centering
+\caption{Synthetic uniform concept-label-noise sensitivity.}\label{tab:noise}
+\begin{tabular}{rrrr}
+\toprule
+Noise rate & Soft CBM (train noise) & Oracle-3 (test noise) & Concept accuracy\\
+\midrule
+0\% & 0.7812 & 0.9411 & 0.6697\\
+5\% & 0.7633 & 0.9308 & 0.6438\\
+10\% & 0.7466 & 0.9070 & 0.6399\\
+20\% & 0.7366 & 0.8200 & 0.6188\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{fig_noise.png}
+\caption{AUROC under synthetic uniform concept-label corruption.}\label{fig:noise}
+\end{figure}
+
+\section{CLIP ViT-B/16 Encoder Evaluation}
+The grouped-CV mean AUROC for CLIP is 0.8243 (BB), 0.8225 (soft CBM), and 0.7592 (hard CBM). The archived results provide repeat means and standard deviations but no paired per-repeat contrast intervals; therefore the soft-CBM comparison is a point-estimate observation, not a statistical parity claim. On Derm7pt-to-PH\textsuperscript{2} transfer, the CLIP soft-CBM point estimate is 0.7725 versus 0.8222 for BB, a difference of -0.0497; no confidence interval is archived. The CLIP feature artifact contains a permissive-use assertion, but the assertion was not independently verified in the audited notebook. Licensing should be confirmed before redistribution.
+
+\section{Cycle-2 Results: Cross-Fitted Training, Equivalence, and Sensitivities}
+\subsection{Cross-fitted versus legacy label-head training (E1)}
+Legacy arms reproduce the Session-30/36 numbers exactly (e.g.\ ResNet-50 grouped BB 0.7673, legacy soft 0.7630, legacy hard 0.7229; CLIP grouped 0.8243 / 0.8225 / 0.7592), confirming protocol identity. Cross-fitting slightly \emph{lowered} AUROC on identical folds: soft 3-level effects range from $-0.001$ to $-0.004$ across encoders and schemes (most intervals include zero; CLIP random $-0.0039$ $[-0.0059,-0.0019]$), while hard grouped ResNet-50 falls by $-0.0099$ $[-0.0190,-0.0008]$ (binary $-0.0145$). The in-sample flaw was therefore mildly optimistic---chiefly for hard bottlenecks under grouping---and correcting it changes no qualitative conclusion. Under the corrected protocol (grouped, per-repeat/single-model estimand), soft-minus-BB is $-0.0056$ $[-0.0119,+0.0007]$ (ResNet-50) and $-0.0043$ $[-0.0085,-0.00002]$ (CLIP); hard-minus-BB is $-0.0543$ and $-0.0717$ (Figure~\ref{fig:cycle2gaps}, Table~\ref{tab:cycle2main}). The DermLIP sensitivity arm shows the same pattern ($+0.0049$ soft, $-0.0414$ hard).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{fig_cycle2_gaps.png}
+\caption{Cycle-2 grouped mediation gaps under cross-fitted training (per-repeat estimand). Dashed lines: $\pm0.03$ and $\pm0.05$ AUROC.}\label{fig:cycle2gaps}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Cycle-2 grouped AUROC (per-repeat mean), filtered pool.}\label{tab:cycle2main}
+\begin{tabular}{llccccc}
+\toprule
+Encoder & Variant & BB & Soft (3lvl) & Hard (3lvl) & Soft$-$BB & Hard$-$BB\\
+\midrule
+ResNet-50 & legacy & 0.767 & 0.763 & 0.723 & $-0.004$ & $-0.044$\\
+ & xfit & 0.767 & 0.762 & 0.713 & $-0.006$ & $-0.054$\\
+CLIP & legacy & 0.824 & 0.823 & 0.759 & $-0.002$ & $-0.065$\\
+ & xfit & 0.824 & 0.820 & 0.753 & $-0.004$ & $-0.072$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Equivalence testing (E2)}\label{sec:equiv}
+In the pooled repeat-averaged estimand, cross-fitted soft-minus-BB differences are $-0.003$ (ResNet-50; 90\% DeLong CI $[-0.027,+0.021]$; bootstrap 95\% CI $[-0.031,+0.024]$; TOST $p$ at 0.05 $=0.0007$) and $-0.004$ (CLIP; 90\% CI $[-0.024,+0.016]$; bootstrap $[-0.028,+0.020]$; TOST $p=0.0001$; Holm-adjusted across the two primary contrasts: 0.0007 / 0.0001 at margin 0.05; the same adjustment from the stored TOST $p$-values at margin 0.03 gives 0.033 / 0.029, so the 0.03 conclusion survives multiplicity adjustment over the two primary contrasts --- see \texttt{research\_audit/CYCLE2\_PREREGISTRATION\_AMENDMENT\_2026-12-09.md}). Both 90\% intervals lie inside $\pm0.03$ but not $\pm0.02$: \textbf{equivalence is established at margin 0.03 and not at 0.02} (Figure~\ref{fig:cycle2equiv}). The DermLIP sensitivity arm likewise establishes 0.03 (diff $+0.006$, 90\% CI $[-0.008,+0.021]$). Hard bottlenecks establish no preregistered margin under grouping (ResNet-50 pooled diff $-0.025$, 90\% CI $[-0.053,+0.004]$; CLIP $-0.039$, $[-0.066,-0.013]$). Pooled gaps are systematically smaller than per-repeat gaps for hard CBMs (CLIP: $-0.039$ pooled versus $-0.072$ per-repeat) because repeat-averaging ensembles ten models; equivalence statements must name their estimand.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig_cycle2_equivalence.png}
+\caption{E2 pooled-OOF differences with 90\% (TOST) and 95\% DeLong intervals against preregistered margins.}\label{fig:cycle2equiv}
+\end{figure}
+
+\subsection{Unfiltered-pool sensitivity (E3)}
+On the reconstructed 609-case pool (ResNet-50, grouped, cross-fitted), AUROCs fall across conditions: BB $0.767\rightarrow0.755$, soft $0.762\rightarrow0.730$, hard $0.713\rightarrow0.705$, oracle $0.957\rightarrow0.924$ (Figure~\ref{fig:cycle2pools}). The parameter-free seven-point rule falls from 0.9533 (filtered) to 0.9258 (unfiltered). The pooled soft-minus-BB gap widens to $-0.020$ (90\% CI $[-0.049,+0.009]$): equivalence at 0.05 (pooled, the only margin E3 tested with a stored TOST $p$; the 90\% CI $[-0.049,+0.009]$ is not inside $\pm0.03$, so $\pm0.03$ equivalence does not hold on this pool either). Because the 75 deleted cases are exclusively non-melanoma with label-contradicting concepts, the filter removes exactly the cases on which concept mediation must fail; filtered-pool estimates do not generalise to unfiltered populations~\citep{napoles2026rough}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig_cycle2_pools.png}
+\caption{Filtered (534) versus unfiltered (609) grouped AUROC, ResNet-50 cross-fitted.}\label{fig:cycle2pools}
+\end{figure}
+
+\subsection{Folding dissection (E4)}
+Grouped test-fold prevalence ranges 0.22--0.35 versus 0.274--0.280 for random folds; no grouped test fold is single-class although 9 of 33 prefixes are single-class sources. Leave-one-prefix-out pooled AUROCs (ResNet-50: BB 0.766, soft-xfit 0.758, hard-xfit 0.697; CLIP: 0.821 / 0.812 / 0.727) track the $10\times5$ grouped results. Under the permutation null, ResNet-50 BB pooled AUROC returns to 0.795--0.798, close to random-fold pooled BB (0.804) and clearly above true-grouped pooled BB (0.778)---consistent with prefix \emph{identity} carrying the grouping effect (descriptive comparison of 3 permutations, ResNet-50 only; no paired interval for permuted-minus-grouped was computed), modulated by the moderate prevalence imbalance.
+
+\subsection{Concept value decomposition (E5)}
+The 7-concept soft bottleneck differed from the black box by $+0.0096$ $[+0.0029,+0.0164]$ (ResNet-50) and $-0.0015$ $[-0.0060,+0.0030]$ (CLIP) in the per-repeat estimand; no equivalence margin was tested for CBM7-S, so no equivalence claim is made for it. CBM3 trails CBM7 by $-0.0152$ (ResNet-50) / $-0.0028$ (CLIP). Leave-one-out (Figure~\ref{fig:cycle2loco}): dropping blue-whitish veil costs most on ResNet-50 ($-0.0116$); dropping dots-and-globules costs $-0.0064$; on CLIP the ranking reverses (largest drop: dots-and-globules $-0.0072$; blue-whitish veil only $-0.0031$); dropping vascular structures slightly \emph{improves} ResNet-50 ($+0.0027$). As singletons, dots-and-globules is strongest (within 0.031 / 0.013 of CBM7), whereas pigment-network-only ($-0.156$ / $-0.092$) and vascular-only ($-0.196$ / $-0.209$) collapse. Concept value is concentrated and encoder-dependent; this deterministic analysis supersedes downstream interpretation of the small-agent experiment.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig_cycle2_loco.png}
+\caption{E5 leave-one-concept-out effects versus the 7-concept soft bottleneck (grouped, cross-fitted, per-repeat).}\label{fig:cycle2loco}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{fig_cycle2_reliability.png}
+\caption{E6 reliability curves for cross-fitted models (grouped pooled OOF, 10 equal-count bins).}\label{fig:cycle2reliab}
+\end{figure}
+
+\section{Results Summary}
+The results support a qualified conclusion. A soft three-concept bottleneck, cross-fitted, is equivalent to the black box within $\pm0.03$ AUROC in the pooled estimand on the filtered pool, trails slightly as a single model, and trails more ($-0.020$ pooled) on the unfiltered pool; hard bottlenecks trail robustly under every protocol. Random-versus-grouped fold differences are carried by prefix identity and are not pure leakage estimates. Transfer is direction-dependent and limited by cohort size. Calibration is encoder- and training-convention-dependent (cross-fitting rotates slopes across 1.0). Guideline prompts change bank choice but do not show a downstream gain. Prefix debiasing reduces AUROC, and synthetic concept-label noise is harmful in the tested single-split setting.

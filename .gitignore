@@ -1,0 +1,23 @@
+# Cycle 2 (local-only): licence-restricted / large local inputs are never tracked.
+# Code, manifests, results and manuscripts are tracked; raw data are not.
+data/Derm7pt/
+data/PH2/
+data/features/
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# LaTeX build intermediates (final PDFs are tracked deliberately in the local repo)
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+*.log

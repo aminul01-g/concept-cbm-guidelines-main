@@ -1,0 +1,17 @@
+{
+  "report_pdf": "Concept-CBM-Report-Overleaf/main.pdf",
+  "companion_pdf_identical": "Concept-CBM-Report-Overleaf/Concept-CBM-Final-Report.pdf (md5-verified identical to main.pdf)",
+  "source_project": "Concept-CBM-Report-Overleaf/",
+  "latex_compile_success": true,
+  "latex_commands": [
+    {"command": "pdflatex -interaction=nonstopmode main.tex", "returncode": 0},
+    {"command": "bibtex main", "returncode": 0},
+    {"command": "pdflatex -interaction=nonstopmode main.tex (x2)", "returncode": 0}
+  ],
+  "pages": 54,
+  "undefined_references_or_citations": 0,
+  "literature_review": "12 recent CBM papers (2022-2026) plus foundational/dataset/validation references and 9 Cycle-2 methodology/prior-art entries (Wolpert 1992; DeLong 1988; Schuirmann 1987; Lakens 2017; Piaggio 2006; Hanley & McNeil 1982; Van Calster 2016/2019; Napoles et al. Sci Rep 2026), metadata checked against publisher/index records where listed (proceedings entries without DOIs are given by venue/URL)",
+  "experiments_run_for_report": "Cycle-2 E1-E6 preregistered and executed 2026-12-09 (parent repo experiments/cycle2_*); Sessions 30-36 archived artifacts hash-verified unchanged; E1 legacy arms reproduce frozen numbers; one E1 block re-run bit-identical",
+  "formatting_limitation": "No separate official university report guideline or Overleaf template was supplied; supplied PDF is a six-page IEEE conference paper. Supervisor name on title page (Ashifur Rahman (ASR)) supplied by the author; confirm against department records before submission.",
+  "updated": "2026-12-09 (Cycle-2 completion)"
+}
