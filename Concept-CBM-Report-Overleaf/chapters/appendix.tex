@@ -1,29 +1,38 @@
 \chapter{Appendices}
 \section{A. Experiment-to-Artifact Traceability}
-\begin{longtable}{p{0.22\textwidth}p{0.48\textwidth}p{0.22\textwidth}}
+Table~\ref{tab:trace} maps each analysis to the result artifacts released with the project.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\caption{Experiment-to-artifact traceability.}\label{tab:trace}\\
 \toprule
-\textbf{Analysis} & \textbf{Primary archived artifacts} & \textbf{Report section}\\
+\textbf{Analysis} & \textbf{Primary result artifacts} & \textbf{Report section}\\
 \midrule
-Data curation & \texttt{data/manifests/primary\_splits.csv}; \texttt{split\_summary.json}; exclusion manifests; audited notebook cells 5--8 & 3.3, 4.1\\
-Grouped CV and encoding & \texttt{experiments/prefix\_grouped\_cv\_encoding/results\_v2.json}; condition and per-repeat CSVs; OOF NPZ; run script; audit-archived pooled bootstrap (\texttt{pooled\_soft\_bootstrap\_audit.json}) & 3.7, 4.2\\
-Cross-dataset transfer & \texttt{experiments/cross\_dataset\_transfer/results.json}; condition metrics; run script & 3.8, 4.3\\
-Calibration & \texttt{experiments/calibration\_audit/results.json}; calibration metrics; reliability figure & 3.9, 4.4\\
-Agent bank experiment & \texttt{experiments/agent\_bank\_identifiability/results.json}; \texttt{calls.jsonl}; run script & 3.10, 4.5\\
-Prefix debiasing & \texttt{experiments/prefix\_debiased\_cbm/results.json}; \texttt{results\_evalc2.json}; per-repeat CSV & 3.11, 4.6\\
-Concept label noise & \texttt{experiments/concept\_label\_noise\_sensitivity/results.json}; noise CSV and figure & 3.11, 4.7\\
-CLIP evaluation & \texttt{experiments/clip\_encoder\_evaluation/results.json}; cached feature arrays; run script & 3.4, 4.8\\
-Cycle-2 E1 cross-fitting & \texttt{experiments/cycle2\_crossfitted\_label\_head/results.json}; per-repeat/condition CSVs; partial block checkpoints & 3.5, 4.9\\
-Cycle-2 E2 equivalence & \texttt{results\_e2.json} (DeLong/TOST reports); \texttt{fig\_e2\_equivalence.png} & 3.7, 4.9\\
-Cycle-2 E3 unfiltered pool & \texttt{experiments/cycle2\_unfiltered\_pool/results.json}; reconstruction gates in \texttt{cycle2\_common.load\_pool609} & 3.7, 4.9\\
-Cycle-2 E4 folding dissection & \texttt{experiments/cycle2\_folding\_dissection/results.json}; prefix census; LOPO OOF & 3.7, 4.9\\
-Cycle-2 E5 concept value & \texttt{experiments/cycle2\_concept\_value/results.json}; per-repeat/condition CSVs & 3.7, 4.9\\
-Cycle-2 E6 calibration & \texttt{results\_e6.json}; calibration metrics and reliability bins & 3.9, 4.4\\
-Cycle-2 preregistration/manifest & \texttt{research\_audit/CYCLE2\_PREREGISTRATION.md}; \texttt{cycle2\_frozen\_manifest.sha256} & 3.1\\
+\endfirsthead
+\toprule
+\textbf{Analysis} & \textbf{Primary result artifacts} & \textbf{Report section}\\
+\midrule
+\endhead
+\midrule
+Data curation & \path{data/manifests/primary_splits.csv}; \path{split_summary.json}; exclusion manifests; audited notebook cells 5--8 & 3.3, 4.1\\
+Grouped CV and encoding & \path{experiments/prefix_grouped_cv_encoding/results_v2.json}; condition and per-repeat CSVs; OOF NPZ; run script; audited pooled bootstrap (\path{pooled_soft_bootstrap_audit.json}) & 3.7, 4.2\\
+Cross-dataset transfer & \path{experiments/cross_dataset_transfer/results.json}; condition metrics; run script & 3.8, 4.3\\
+Calibration & \path{experiments/calibration_audit/results.json}; calibration metrics; reliability figure & 3.9, 4.4\\
+Agent bank experiment & \path{experiments/agent_bank_identifiability/results.json}; \texttt{calls.jsonl}; run script & 3.10, 4.5\\
+Prefix debiasing & \path{experiments/prefix_debiased_cbm/results.json}; \path{results_evalc2.json}; per-repeat CSV & 3.11, 4.6\\
+Concept label noise & \path{experiments/concept_label_noise_sensitivity/results.json}; noise CSV and figure & 3.11, 4.7\\
+CLIP evaluation & \path{experiments/clip_encoder_evaluation/results.json}; cached feature arrays; run script & 3.4, 4.8\\
+Cycle-2 E1 cross-fitting & \path{experiments/cycle2_crossfitted_label_head/results.json}; per-repeat/condition CSVs; partial block checkpoints & 3.5, 4.9\\
+Cycle-2 E2 equivalence & \path{results_e2.json} (DeLong/TOST reports); \path{fig_e2_equivalence.png} & 3.7, 4.9\\
+Cycle-2 E3 unfiltered pool & \path{experiments/cycle2_unfiltered_pool/results.json}; reconstruction gates in \path{cycle2_common.load_pool609} & 3.7, 4.9\\
+Cycle-2 E4 folding dissection & \path{experiments/cycle2_folding_dissection/results.json}; prefix census; LOPO OOF & 3.7, 4.9\\
+Cycle-2 E5 concept value & \path{experiments/cycle2_concept_value/results.json}; per-repeat/condition CSVs & 3.7, 4.9\\
+Cycle-2 E6 calibration & \path{results_e6.json}; calibration metrics and reliability bins & 3.9, 4.4\\
+Cycle-2 preregistration/manifest & \path{research_audit/CYCLE2_PREREGISTRATION.md}; \path{cycle2_frozen_manifest.sha256} & 3.1\\
 \bottomrule
 \end{longtable}
 
 \section{B. Reproducibility Environment}
-The audited notebook records Python 3.12.13, NumPy 2.5.5, pandas 3.1.2, and scikit-learn 1.9.1 for the rerun verification. The CLIP evaluation records OpenCLIP 4.2.2 and PyTorch 2.15.0+cpu. The archived notebook reports bit-identical reruns for the locally rerunnable Session-30 v2, cross-dataset transfer, calibration, PD-CBM, label-noise, and CLIP evaluation outputs, modulo runtime fields in JSON. The agent calls were not rerun because Ollama sampling did not reproduce the same draws; the stored prompt hashes were checked against all 20 logged calls. Cycle-2 verification (2026-12-09): pinned environment in \texttt{requirements-cycle2.txt} (Python 3.12.13; NumPy 2.5.5; pandas 3.1.2; scikit-learn 1.9.1; SciPy 1.18.1; matplotlib 3.11.2); E1 legacy arms reproduce Session-30/36 condition means exactly; one E1 block ($clip\times$grouped) re-executed with bit-identical per-repeat CSV; 13/13 Cycle-2 tests pass (6 original + 7 data-free unit/regression tests added 2026-12-09); frozen-artifact SHA-256 manifest verified (sole exception: the living literature matrix, appended by design). These reruns were executed and checked during Cycle 2, unlike the earlier sessions' recorded claims.
+The audited notebook records Python 3.12.13, NumPy 2.5.5, pandas 3.1.2, and scikit-learn 1.9.1 for the rerun verification. The CLIP evaluation records OpenCLIP 4.2.2 and PyTorch 2.15.0+cpu. The notebook reports bit-identical reruns for the locally rerunnable Session-30 v2, cross-dataset transfer, calibration, PD-CBM, label-noise, and CLIP evaluation outputs, modulo runtime fields in JSON. The agent calls were not rerun because Ollama sampling did not reproduce the same draws; the stored prompt hashes were checked against all 20 logged calls. Cycle-2 verification (2026-12-09): pinned environment in \texttt{requirements-cycle2.txt} (Python 3.12.13; NumPy 2.5.5; pandas 3.1.2; scikit-learn 1.9.1; SciPy 1.18.1; matplotlib 3.11.2); E1 legacy arms reproduce Session-30/36 condition means exactly; one E1 block ($clip\times$grouped) re-executed with bit-identical per-repeat CSV; 13/13 Cycle-2 tests pass (6 original + 7 data-free unit/regression tests added 2026-12-09); frozen-artifact SHA-256 manifest verified (sole exception: the living literature matrix, appended by design). All Cycle-2 checks were executed directly during the audit pass.
 
 \section{C. Important Definitions}
 \begin{description}
@@ -42,5 +51,3 @@ The audited notebook records Python 3.12.13, NumPy 2.5.5, pandas 3.1.2, and scik
 \item[LOCO:] Leave-one-concept-out reduction of the 7-concept bottleneck (E5).
 \end{description}
 
-\section{D. Submission Checklist}
-Before university submission, the author should confirm the degree-programme wording, institution-specific declaration pages, page-numbering rules, margin/font requirements, citation style, and any required approval or ethics statements. Supervisor details on the title page (Ashifur Rahman (ASR), Lecturer, CSE) were supplied by the author and should be proofread against the department's records. The supplied PDF is a conference-paper example and the institution's official project-report guideline was not present. This report therefore does not claim compliance with unknown institutional rules.

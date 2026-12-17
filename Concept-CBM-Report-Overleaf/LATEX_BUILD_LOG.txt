@@ -1,10 +1,6 @@
-Verified build log (regenerated 2026-12-09 during the three-component audit).
+Verified build log (regenerated 2026-12-17).
 
-The previous version of this file described a stale 34-page build
-(IEEEtran.bst, bibtex returncode 2, no main.bbl) that did not match the
-shipped PDF or QUALITY_ASSURANCE_SUMMARY.json. It has been replaced with
-the verified current build below. Reproduce with:
-
+Reproduce with:
   pdflatex -interaction=nonstopmode main.tex
   bibtex main
   pdflatex -interaction=nonstopmode main.tex
@@ -13,21 +9,14 @@ the verified current build below. Reproduce with:
 Result (pdfTeX 1.40.29, pdfinfo):
   Pages:        54
   Page size:    A4 (595.276 x 841.89 pts)
-  File size:    1302208 bytes
   Errors (!):   0 in main.log
   Undefined citations/references: none
-  Bibliography: \bibliographystyle{IEEEtranN}, \bibliography{references}
-  Layout:       no running header (\pagestyle{plain}); BUBT logo
-                (figures/bubt_logo.png, 34mm) on the title page.
-  Figures:      \graphicspath{{figures/}} — 14 of 15 files in figures/ are
-                included (fig_grouped_vs_random.png is unused/orphaned).
-  main.pdf and Concept-CBM-Final-Report.pdf are byte-identical copies of
-  this build (md5 d5c72233d52ad62a4b52c64fc4d979bc at regeneration).
-  Cover redesign 2026-12-09: classic title page (university block, double
-  rule, centred title/authors, supervisor block); the previous cover
-  silently overflowed its bottom block onto a spill page — now fixed,
-  hence 54 pp. instead of 55.
+  Bibliography: IEEEtranN, BibTeX returns 0 (20 cited = 20 entries)
+  PDF metadata: title/author/subject set via hyperref
+  Cover:        BUBT logo title page with authors and supervisor block
+  Figures:      all report figures present under figures/
+  main.pdf and Concept-CBM-Final-Report.pdf are byte-identical copies
+  of this build (md5 2d2052b335cbb615316912a397d0c7cf).
 
-Known cosmetic warnings (non-blocking): overfull \hbox lines dominated by
-long \texttt{experiments/...} paths in Appendix A; enumitem negative
-labelwidth notice; hyperref PDF-string warnings for accented author names.
+Remaining cosmetic warnings (non-blocking): a few minor overfull hboxes
+(long terms in prose; 9 total, all under 60 pt).

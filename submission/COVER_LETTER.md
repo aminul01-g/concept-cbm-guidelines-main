@@ -38,7 +38,7 @@ validation, no clinical use). We believe it fits the journal's remit for rigorou
 evaluation methodology in AI in medicine.
 
 All code, the preregistration, configurations, seeds, and result artifacts are
-publicly available at https://github.com/aminul01-g/concept-cbm-guidelines under the
+publicly available at https://github.com/aminul01-g/concept-cbm-guidelines-main under the
 MIT License (code/text); dataset redistribution restrictions are stated in the
 manuscript. [AUTHOR TO CONFIRM: competing interests, funding, CRediT contributions,
 corresponding-author email, prior discussion with an editor, suggested/excluded

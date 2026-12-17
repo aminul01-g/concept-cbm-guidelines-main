@@ -1,5 +1,7 @@
 # Cross-fitted concept bottlenecks on Derm7pt: equivalence testing, folding sensitivity, and the filtered-pool effect
 
+**Deliverables:** [Thesis report (PDF, 54 pp.)](Concept-CBM-Report-Overleaf/Concept-CBM-Final-Report.pdf) · [Journal manuscript (PDF, 17 pp.)](submission/manuscript/main.pdf) · [Supplementary material (PDF, 3 pp.)](submission/supplementary/supplementary_material.pdf) · [One-page research brief (PDF)](Concept-CBM-Research-Brief.pdf) · [Research profile showcase](RESEARCH_SHOWCASE.md)
+
 > **One-line honest summary:** under cross-fitted training, a soft concept bottleneck
 > is equivalent to a black box within ±0.03 AUROC in the pooled estimand on the filtered
 > 534-case Derm7pt pool — not within ±0.02, not as a single model, and not on the
@@ -105,13 +107,16 @@ submission/                  Submission package (start here for review)
 journal-manuscript/          Preserved pre-submission draft (article class) + its PDF —
                              note: its Data-availability paragraph renders garbled
                              (see submission audit §3); use submission/manuscript/ instead
-Concept-CBM-Report-Overleaf/ Degree thesis report (55 pp.), independent deliverable
+Concept-CBM-Report-Overleaf/ Degree thesis report (54 pp.), LaTeX source + PDF, independent deliverable
+Concept-CBM-Research-Brief.pdf   One-page recruiter-facing research brief
+RESEARCH_SHOWCASE.md          Short profile brief (findings, skills, artifacts, links)
+generate_research_brief.py    Rebuilds the one-page research brief from the verified numbers
 experiments/                 Session 30–36 legacy packages + Cycle-2 E1–E6 packages
                              (scripts + results*.json + metrics; frozen, SHA-256 manifested)
 data/manifests/              Tracked pool definitions (534 filtered / 609 unfiltered)
 data/Derm7pt/, data/PH2/, data/features/   Gitignored local inputs (NOT redistributed)
 research_audit/              Preregistrations, independent audit, peer review, frozen manifest
-tests/                       Cycle-2 correctness tests (6)
+tests/                       Cycle-2 correctness tests (13: 6 core + 7 data-free unit/regression)
 docs/                        reproducibility.md · data_documentation.md · limitations.md
 concept_cbm_guidelines.ipynb Audited notebook (Sessions 30–36 + Cycle-2 §9b, append-only)
 Makefile                     test / supp / manuscript / validate targets
@@ -174,7 +179,7 @@ written, not executed); DermLIP sensitivity arm licence-restricted. Full list:
   author = {Bhuiyan Amin, Md Aminul Islam and Khan, AL Imran and Sharif, Parvez Hasan},
   year   = {2026},
   note   = {Preregistered measurement study (Cycle 2); manuscript in submission/manuscript/},
-  url    = {https://github.com/aminul01-g/concept-cbm-guidelines}
+  url    = {https://github.com/aminul01-g/concept-cbm-guidelines-main}
 }
 ```
 

@@ -1,0 +1,10 @@
+\begin{itemize}\sloppy
+\item \textbf{Cross-fitting slightly lowered AUROC.} Soft CBM $-0.001$ to $-0.004$; hard grouped ResNet-50 $-0.010$. The legacy in-sample label-head protocol was mildly optimistic.
+\item \textbf{Soft CBM is equivalent to the black box at $\pm0.03$ pooled, not $\pm0.02$.} ResNet-50 pooled difference $-0.003$, 90\% DeLong CI $[-0.027,+0.021]$; CLIP $-0.004$, $[-0.024,+0.016]$; per-repeat single-model gaps $-0.006$ and $-0.004$.
+\item \textbf{Hard CBM trails robustly.} Per-repeat grouped gap $-0.054$ (ResNet-50) and $-0.072$ (CLIP).
+\item \textbf{The unfiltered 609-case pool widens the soft gap.} Pooled soft gap $-0.020$; oracle AUROC $0.957\rightarrow0.924$; seven-point rule $0.953\rightarrow0.926$. The asymmetric inconsistency filter flatters every condition.
+\item \textbf{Prefix identity carries the grouping effect.} Permuted-prefix folds behave like random folds (pooled black box 0.795--0.798 vs 0.804 random, 0.778 grouped; 3 permutations, descriptive); leave-one-prefix-out tracks grouped per-repeat.
+\item \textbf{Concept value.} The seven-concept soft CBM is within $+0.010$/$-0.002$ AUROC of the black box per-repeat; dots-and-globules is the strongest single concept; dropping blue-whitish veil hurts most (ResNet-50).
+\item \textbf{Discrimination equivalence is not calibration equivalence.} Cross-fitting rotates calibration slopes across 1.0: ResNet-50 soft slope $0.68\rightarrow1.23$ (ECE 0.054); CLIP black-box slope 1.01.
+\item \textbf{Legacy-protocol context (Sessions 30--36).} Folding changes black-box AUROC by $+0.026$/$+0.013$ (random versus prefix-grouped); three-level versus binary oracle differs by $-0.002$ despite a 97.38\% accuracy ceiling; transfer is direction-dependent (PH\textsuperscript{2}$\rightarrow$Derm7pt $+0.064$ $[0.029,0.101]$; reverse $+0.001$ $[-0.046,+0.041]$); a guideline prompt changes the selected bank in 9/9 valid pairs with no detectable downstream gain ($-0.016$ $[-0.066,+0.035]$); prefix debiasing ($-0.008$) and 20\% synthetic concept-label noise ($-0.045$ train-side / $-0.121$ oracle test-side) are negative and sensitivity evidence.
+\end{itemize}

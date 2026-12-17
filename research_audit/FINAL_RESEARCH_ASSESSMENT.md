@@ -76,7 +76,7 @@ work. No percentile ranking is assigned.
 
 ## G. Final GitHub state
 
-- **Repository:** https://github.com/aminul01-g/concept-cbm-guidelines (public; verified via the GitHub API 2026-12-05 — an earlier line here said "private", which was wrong)
+- **Repository:** https://github.com/aminul01-g/concept-cbm-guidelines-main (public; verified via the GitHub API 2026-12-05 — an earlier line here said "private", which was wrong)
 - **Branch / remote HEAD:** `main` @ `88c155447577db0bdc48c7164a9a0c56d362be29`
   (verified by `git ls-remote` 2026-12-05). **The mission brief's "final commit ddf13d3"
   was not found on any remote ref — recorded as a discrepancy, not silently adopted.**
@@ -325,7 +325,7 @@ for Cycle-2 claims; remote/push state untouched by owner instruction this cycle.
   reproduces 0.9533 exactly).
 
 ### G. Final GitHub state (this cycle)
-- Repository: https://github.com/aminul01-g/concept-cbm-guidelines — **not contacted**
+- Repository: https://github.com/aminul01-g/concept-cbm-guidelines-main — **not contacted**
   (owner decision 1). No clone, push, or visibility verification performed.
 - Local branch: `cycle2/crossfit-equivalence`; baseline `533a85d`, code `4adc4d9`,
   plus Cycle-2 results/docs/manuscript commits on top (see `git log`).

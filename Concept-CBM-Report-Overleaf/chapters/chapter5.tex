@@ -32,7 +32,7 @@ The project is consistent with the broader CBM literature in showing that concep
 \item \textbf{No clinician validation:} no dermatologist review, blinded rating study, or prospective clinical assessment was conducted.
 \item \textbf{Feature licensing:} DermLIP is research-use-only; CLIP's feature-file licence assertion requires independent verification.
 \item \textbf{Reporting-only test data:} the 80-case primary split and amended 393-case official test are not pristine independent holdouts because of documented prior use.
-\item \textbf{Concept-head quality:} per-concept predictive performance (e.g.\ per-concept AUROC under grouped CV) is not reported in the archived artifacts, which store downstream AUROC and concept-label-noise accuracy only; the mediation cost therefore cannot be decomposed into concept-prediction failure versus label-head effects from the committed record.
+\item \textbf{Concept-head quality:} per-concept predictive performance (e.g.\ per-concept AUROC under grouped CV) is not reported in the result artifacts, which store downstream AUROC and concept-label-noise accuracy only; the mediation cost therefore cannot be decomposed into concept-prediction failure versus label-head effects from the committed record.
 \item \textbf{Pooled-interval scope:} DeLong/bootstrap intervals on repeat-averaged scores are conditional on the fixed averaged predictions and do not include repeat-training/fold variability; pooled equivalence statements inherit this limitation.
 \end{enumerate}
 

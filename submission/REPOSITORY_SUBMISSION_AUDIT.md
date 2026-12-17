@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-09 · **Auditor:** submission-preparation pass (this cycle) ·
 **Local tree:** branch `cycle2/crossfit-equivalence` @ `81a44c1`, clean working tree at
-audit start · **Remote:** `https://github.com/aminul01-g/concept-cbm-guidelines`
+audit start · **Remote:** `https://github.com/aminul01-g/concept-cbm-guidelines-main`
 (default branch `main`, **visibility PUBLIC** since 2026-12-05 per GitHub API — see §7).
 
 This audit establishes the actual pre-submission state from direct inspection. It does

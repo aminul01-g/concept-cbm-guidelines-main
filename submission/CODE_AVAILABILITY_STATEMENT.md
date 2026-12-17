@@ -6,7 +6,7 @@ folding sensitivity, and the filtered-pool effect.
 All code for this study is publicly available under the MIT License
 (see `LICENSE` in the repository root; the licence covers code and authored text only,
 not datasets or derived features — see `NOTICE.md`):
-https://github.com/aminul01-g/concept-cbm-guidelines
+https://github.com/aminul01-g/concept-cbm-guidelines-main
 
 - Cycle-2 confirmatory experiments: `experiments/cycle2_crossfitted_label_head/`
   (E1/E2/E6), `experiments/cycle2_unfiltered_pool/` (E3),

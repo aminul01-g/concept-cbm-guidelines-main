@@ -15,14 +15,19 @@
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{hyperref}
+\usepackage{url}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tocloft}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Guideline-Conditioned Concept Bottleneck Models for Dermoscopic Skin-Lesion Classification},
+  pdfauthor={Md Aminul Islam Bhuiyan Amin, AL Imran Khan, Parvez Hasan Sharif},
+  pdfsubject={Research Project Report}}
 \setlength{\parindent}{0.5in}
 \setlength{\parskip}{4pt}
-\setlist{nosep,leftmargin=*}
+\setlength{\headheight}{14.5pt}
+\setlist{nosep}
 \pagestyle{plain} % no running header on any page; page number centred in footer
 \graphicspath{{figures/}}
 \begin{document}
@@ -72,12 +77,12 @@
 \vspace*{3mm}
 \end{titlepage}
 \pagenumbering{roman}
-\chapter*{Document and Formatting Note}
-This report uses a conventional A4, 12-point, one-column university-report layout with 1.5 line spacing. The supplied six-page PDF is an IEEE conference paper used as an academic presentation reference; it does not specify the institution's complete project-report rules. A separate official formatting guideline and Overleaf template were not present in the supplied materials. Accordingly, this source project is a clean, compilable substitute template and must be reconciled with the department's official requirements before submission. Degree and submission metadata should be confirmed.
 \chapter*{Abstract}
 \input{chapters/abstract}
-\chapter*{Keywords}
-Concept Bottleneck Models; Explainable Artificial Intelligence; Dermoscopy; Skin Lesion Classification; Seven-Point Checklist; Calibration; Grouped Cross-Validation; Large Language Models.
+\vspace{0.6em}
+\noindent\textbf{Keywords:} Concept Bottleneck Models; Explainable Artificial Intelligence; Dermoscopy; Skin Lesion Classification; Seven-Point Checklist; Calibration; Grouped Cross-Validation; Large Language Models.
+\chapter*{Key Findings at a Glance}
+\input{chapters/key_findings}
 \tableofcontents
 \listoffigures
 \listoftables
@@ -85,7 +90,6 @@ Concept Bottleneck Models; Explainable Artificial Intelligence; Dermoscopy; Skin
 \pagenumbering{arabic}
 \input{chapters/chapter1}
 \input{chapters/chapter2}
-\input{chapters/references_note}
 \input{chapters/chapter3}
 \input{chapters/chapter4}
 \input{chapters/chapter5}

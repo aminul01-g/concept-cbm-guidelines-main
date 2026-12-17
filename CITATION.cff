@@ -9,7 +9,7 @@ authors:
   - family-names: "Sharif"
     given-names: "Parvez Hasan"
 date-released: "2026-12-09"
-url: "https://github.com/aminul01-g/concept-cbm-guidelines"
+url: "https://github.com/aminul01-g/concept-cbm-guidelines-main"
 abstract: >-
   Preregistered measurement study of concept bottleneck models on Derm7pt:
   cross-fitted vs legacy label-head training, DeLong/TOST equivalence testing
